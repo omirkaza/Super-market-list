@@ -5,27 +5,60 @@
   {"id": "mym", "name": "My market"}
  ],
  "products": [
-  {
-   "id": "feta-dodoni-400",
-   "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ 400g (vacuum)",
-   "cat": "Τυριά",
-   "unit": "τεμ",
-   "urls": {
-    "mas": "https://www.masoutis.gr/categories/item/dwdwnh-feta-400gr?2285120",
-    "ab":  "https://www.ab.gr/el/eshop/Tyria-Fytika-Anapliromata-and-Allantika/Tyria/Feta/Tyri-Feta-POP-Vacuum-400g/p/7816143",
-    "mym": "https://www.mymarket.gr/dodoni-feta-vacuum-400gr"
-   }
-  },
-  {
-   "id": "feta-dodoni-xyma",
-   "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ χύμα",
-   "cat": "Τυριά χύμα",
-   "unit": "kg",
-   "urls": {
-    "mas": "https://www.masoutis.gr/categories/item/dwdwnh-feta-dwdwnhs-pop-?0056531",
-    "ab":  "",
-    "mym": ""
-   }
-  }
+  {"id": "feta-dodoni-400", "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ 400g (vacuum)", "cat": "Τυριά", "unit": "τεμ",
+   "urls": {"mas": "https://www.masoutis.gr/categories/item/dwdwnh-feta-400gr?2285120",
+            "ab":  "https://www.ab.gr/el/eshop/Tyria-Fytika-Anapliromata-and-Allantika/Tyria/Feta/Tyri-Feta-POP-Vacuum-400g/p/7816143",
+            "mym": "https://www.mymarket.gr/dodoni-feta-vacuum-400gr"}},
+  {"id": "feta-dodoni-xyma", "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ χύμα", "cat": "Τυριά χύμα", "unit": "kg",
+   "urls": {"mas": "https://www.masoutis.gr/categories/item/dwdwnh-feta-dwdwnhs-pop-?0056531", "ab": "", "mym": ""}},
+
+  {"id": "gala-koukaki-15-1l", "name": "Φάρμα Κουκάκη Φρέσκο Γάλα 1,5% 1lt", "cat": "Γαλακτοκομικά", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Galaktokomika-Fytika-Rofimata-and-Eidi-Psygeioy/Gala-and-Fytika-Rofimata/Fresko-gala/Fresko-Gala-Elafry-1lt/p/7847775",
+            "mym": "https://www.mymarket.gr/koukaki-fresko-gala-elafry-15-lipara-1lt"}},
+  {"id": "chocofull-1l", "name": "Φάρμα Κουκάκη Chocofull Γάλα Κακάο 1lt", "cat": "Γαλακτοκομικά", "unit": "τεμ",
+   "urls": {"mas": "https://www.masoutis.gr/categories/item/gala-kakao-koukakh-chocofull-1ltit?3173176", "ab": "", "mym": ""}},
+  {"id": "dodoni-straggisto-2-1kg", "name": "Δωδώνη Γιαούρτι Στραγγιστό 2% 1kg", "cat": "Γαλακτοκομικά", "unit": "τεμ",
+   "urls": {"mas": "https://www.masoutis.gr/categories/item/giaourti-klasiko-dwdwnh-2-lipara-1kg?3013620",
+            "ab":  "https://www.ab.gr/el/eshop/Galaktokomika-Fytika-Rofimata-and-Eidi-Psygeioy/Giaoyrtia/Leyka-giaoyrtia/Giaoyrti-Straggisto-2-Lipara-1-kgr/p/7140757",
+            "mym": "https://www.mymarket.gr/dodoni-giaourti-klasiko-2-lipara-plastiko-docheio-1kg"}},
+  {"id": "dodoni-straggisto-8-1kg", "name": "Δωδώνη Γιαούρτι Στραγγιστό 8% 1kg", "cat": "Γαλακτοκομικά", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Galaktokomika-Fytika-Rofimata-and-Eidi-Psygeioy/Giaoyrtia/Leyka-giaoyrtia/Giaoyrti-Straggisto-8-Lipara-1kg/p/7078522",
+            "mym": "https://www.mymarket.gr/dodoni-giaourti-klasiko-8-lipara-plastiko-docheio-1kg"}},
+  {"id": "kefir-rodopi-1l", "name": "ΡΟΔΟΠΗ Κεφίρ 1lt", "cat": "Γαλακτοκομικά", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Galaktokomika-Fytika-Rofimata-and-Eidi-Psygeioy/Gala-and-Fytika-Rofimata/Fresko-gala/Kefir-1lt/p/7561422",
+            "mym": "https://www.mymarket.gr/rodopi-kefir-pet-1-lt"}},
+
+  {"id": "tortillas-karamolegos-375", "name": "Καραμολέγκος Αξιαγάπιτες Tortillas Μεγάλες 375γρ", "cat": "Αρτοποιήματα", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Artos-Zacharoplasteio/Psomi-toy-tost/Pites-Psomakia/Pites-Tortillas-Axiagapites-Megales-375g/p/7632802",
+            "mym": "https://www.mymarket.gr/karamolegkos-axiagapites-tortigies-megales-6tem-375gr"}},
+  {"id": "kypriakes-karamolegos-400", "name": "Καραμολέγκος Αξιαγάπιτες Κυπριακές Πίτες 5τεμ. 400γρ", "cat": "Αρτοποιήματα", "unit": "τεμ",
+   "urls": {"mas": "https://www.masoutis.gr/categories/item/karamolegkos-aksiagapites-kupriakes-pites-5tem-400gr?3097029",
+            "ab":  "",
+            "mym": "https://www.mymarket.gr/karamolegkos-axiagapites-pites-kypriakes-5tem-400gr"}},
+
+  {"id": "soupline-mistral-96", "name": "Soupline Μαλακτικό Mistral 96μεζ. 1,92lt", "cat": "Καθαριστικά", "unit": "τεμ",
+   "urls": {"mas": "https://www.masoutis.gr/categories/item/soupline-sumpuknwmeno-malaktiko-rouxwn-mistral-92mez-1932lt?4078606",
+            "ab":  "https://www.ab.gr/el/eshop/Katharistika-Chartika-and-eidi-spitioy/Malaktika-roychon/Sympyknomena-Mallaktika-Roychon/Sympyknomeno-Malaktiko-Mistral-96-Mezoyres/p/7853973",
+            "mym": "https://www.mymarket.gr/soupline-malaktiko-sympyknomeno-mistral-96mez-192l"}},
+  {"id": "skip-spring-84", "name": "Skip Υγρό Spring Fresh 84μεζ. 3,78lt", "cat": "Καθαριστικά", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Katharistika-Chartika-and-eidi-spitioy/Aporrypantika-Plyntirioy-Roychon/Ygra-Aporrypantika-Plyntirioy-Roychon/Ygro-Plyntirioy-Roychon-Spring-Fresh-84-Mezoyres/p/7839250",
+            "mym": "https://www.mymarket.gr/skip-ygro-aporrypantiko-plyntiriou-spring-fresh-84mez-378lt"}},
+  {"id": "skip-active-84", "name": "Skip Υγρό Active Clean 84μεζ. 3,78lt", "cat": "Καθαριστικά", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Katharistika-Chartika-and-eidi-spitioy/Aporrypantika-Plyntirioy-Roychon/Ygra-Aporrypantika-Plyntirioy-Roychon/Ygro-Plyntirioy-Roychon-Active-Clean-84-Mezoyres/p/7839249",
+            "mym": "https://www.mymarket.gr/skip-ygro-aporrypantiko-rouchon-active-clean-84mez-378lt"}},
+  {"id": "dettol-linen-500", "name": "Dettol Πολυκαθαριστικό Σπρέι Linen & Aqua Sky 500ml", "cat": "Καθαριστικά", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Katharistika-Chartika-and-eidi-spitioy/Katharistika/Katharistika-Tzamion-and-epifaneion/Katharistiko-Spray-Antivaktiridiako-Linen-and-Aqua-Sky-500ml/p/7226258",
+            "mym": "https://www.mymarket.gr/dettol-katharistiko-spray-fresh-linen-aqua-sky-500ml"}},
+  {"id": "papoutsanis-musk-2x650", "name": "Papoutsanis Aromatics Αφρόλουτρο Musk 2x650ml", "cat": "Προσωπική φροντίδα", "unit": "τεμ",
+   "urls": {"mas": "",
+            "ab":  "https://www.ab.gr/el/eshop/Eidi-prosopikis-peripoiisis/Frontida-somatos/Afroloytra-Afrontoys/Afroloytro-Musk-2x650ml/p/7726224",
+            "mym": "https://www.mymarket.gr/papoytsanis-aromatics-afroloutro-me-aroma-musk-2x650gr"}}
  ]
 }

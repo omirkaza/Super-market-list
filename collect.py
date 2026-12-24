@@ -112,6 +112,11 @@ def extract(raw, store, unit):
         for m in re.finditer(pat, text):
             v = to_float(m.group(1))
             if v:
+                # Μασούτης σε προσφορά: «2.65€ 2.15€» -> η δεύτερη είναι η τελική τιμή
+                if store == "mas" and unit == "τεμ":
+                    nxt = re.match(r"\s*" + NUM + r"\s*€(?!\s*/)", text[m.end():m.end() + 20])
+                    if nxt and to_float(nxt.group(1)) and to_float(nxt.group(1)) < v:
+                        v = to_float(nxt.group(1))
                 LAST_CTX["ctx"] = _ctx(text, m)
                 return v, okst
     if unit == "τεμ":
