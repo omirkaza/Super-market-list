@@ -1,17 +1,19 @@
 {
  "stores": [
   {"id": "mas", "name": "Μασούτης"},
-  {"id": "skl", "name": "Σκλαβενίτης"}
+  {"id": "ab",  "name": "ΑΒ Βασιλόπουλος"},
+  {"id": "mym", "name": "My market"}
  ],
  "products": [
   {
    "id": "feta-dodoni-400",
-   "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ 400g",
+   "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ 400g (vacuum)",
    "cat": "Τυριά",
    "unit": "τεμ",
    "urls": {
     "mas": "https://www.masoutis.gr/categories/item/dwdwnh-feta-400gr?2285120",
-    "skl": "https://www.sklavenitis.gr/turokomika-futika-anapliromata/feta-leyka-tyria/feta/feta-dodoni-pop-400gr-1624764/"
+    "ab":  "https://www.ab.gr/el/eshop/Tyria-Fytika-Anapliromata-and-Allantika/Tyria/Feta/Tyri-Feta-POP-Vacuum-400g/p/7816143",
+    "mym": "https://www.mymarket.gr/dodoni-feta-vacuum-400gr"
    }
   },
   {
@@ -21,7 +23,8 @@
    "unit": "kg",
    "urls": {
     "mas": "https://www.masoutis.gr/categories/item/dwdwnh-feta-dwdwnhs-pop-?0056531",
-    "skl": ""
+    "ab":  "",
+    "mym": ""
    }
   }
  ]
