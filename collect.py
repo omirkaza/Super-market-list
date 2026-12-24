@@ -162,6 +162,32 @@ def fetch(url):
     except Exception as e:
         return None, type(e).__name__
 
+def get_price(url, store, unit):
+    """Διαβάζει μία σελίδα προϊόντος. Επιστρέφει (τιμή, κατάσταση, τι διάβασε)."""
+    LAST_CTX["ctx"] = ""
+    raw, st = fetch(url)
+    price, status = (extract(raw, store, unit) if raw else (None, st))
+    if price is None and status == "notfound" or (raw is None and price is None):
+        rendered = render(url)
+        if rendered:
+            price, status = extract(rendered, store, unit)
+    time.sleep(DELAY_SECONDS)
+    return price, status, LAST_CTX["ctx"]
+
+
+def candidates(p, store_id):
+    """Οι συσκευασίες που ελέγχουμε σε ένα κατάστημα, από τη μεγαλύτερη στη μικρότερη."""
+    opts = (p.get("options") or {}).get(store_id)
+    if opts:
+        return sorted([o for o in opts if o.get("url")], key=lambda o: -float(o.get("size", 0)))
+    url = (p.get("urls") or {}).get(store_id, "").strip()
+    return [{"url": url}] if url else []
+
+
+def fmt_unit(v, per):
+    return f"{v:.3f} €/{per}" if v < 1 else f"{v:.2f} €/{per}"
+
+
 def main():
     with open("products.json", encoding="utf-8") as f:
         cfg = json.load(f)
@@ -176,40 +202,76 @@ def main():
     stores = cfg["stores"]
     out, report = [], []
     for p in cfg["products"]:
-        prices = {}
+        prices, notes, packs = {}, {}, {}
+        per, ref = p.get("per"), p.get("ref")
         for s in stores:
-            url = (p.get("urls") or {}).get(s["id"], "").strip()
-            if not url:
-                prices[s["id"]] = None
+            sid = s["id"]
+            cands = candidates(p, sid)
+            if not cands:
+                prices[sid] = None
                 continue
-            LAST_CTX["ctx"] = ""
-            raw, st = fetch(url)
-            price, status = (extract(raw, s["id"], p["unit"]) if raw else (None, st))
-            if price is None and status == "notfound" or (raw is None and price is None):
-                rendered = render(url)
-                if rendered:
-                    price, status = extract(rendered, s["id"], p["unit"])
-            if price is None and status != "unavailable":
-                prev = (old.get(p["id"], {}).get("prices") or {}).get(s["id"])
-                if prev:
-                    price, status = prev, f"κράτησα την προηγούμενη τιμή ({status})"
-            prices[s["id"]] = price
-            report.append((p["name"], s["name"], price, status, LAST_CTX["ctx"]))
-            time.sleep(DELAY_SECONDS)
-        out.append({"id": p["id"], "name": p["name"], "cat": p.get("cat", ""),
-                    "unit": p["unit"], "prices": prices})
+            chosen, fallback, last = None, None, (None, "notfound", "")
+            # Παίρνουμε τη μεγαλύτερη συσκευασία που είναι διαθέσιμη online.
+            # Αν καμία δεν έχει απόθεμα, κρατάμε τη μεγαλύτερη που δείχνει τιμή.
+            for o in cands:
+                price, status, ctx = get_price(o["url"], sid, p["unit"])
+                last = (price, status, ctx)
+                if price is None:
+                    continue
+                if "χωρίς απόθεμα" not in status:
+                    chosen = (o, price, status, ctx)
+                    break
+                if fallback is None:
+                    fallback = (o, price, status, ctx)
+            chosen = chosen or fallback
+
+            if chosen:
+                o, pack_price, status, ctx = chosen
+                value = pack_price
+                if per and ref and o.get("size"):
+                    unit_price = pack_price / float(o["size"])
+                    # Για το συνολικό καλάθι: κόστος για την ίδια ποσότητα σε όλα τα καταστήματα
+                    value = round(unit_price * float(ref), 2)
+                    packs[sid] = {"label": o.get("label", ""), "size": o["size"],
+                                  "price": pack_price, "per_unit": round(unit_price, 4)}
+                    status += f" · {o.get('label', '')}"
+                adj = (p.get("adjust") or {}).get(sid)
+                if adj:
+                    value = round(value * float(adj.get("factor", 1)), 2)
+                    status += f" · {adj.get('note', 'προσαρμοσμένη τιμή')}"
+                    notes[sid] = adj.get("note", "")
+            else:
+                value, status, ctx = None, last[1], last[2]
+                if status != "unavailable":
+                    prev = (old.get(p["id"], {}).get("prices") or {}).get(sid)
+                    if prev:
+                        value, status = prev, f"κράτησα την προηγούμενη τιμή ({status})"
+                        pp = (old.get(p["id"], {}).get("packs") or {}).get(sid)
+                        if pp:
+                            packs[sid] = pp
+            prices[sid] = value
+            pk = packs.get(sid)
+            report.append((p["name"], s["name"],
+                           pk["price"] if pk else value,
+                           fmt_unit(pk["per_unit"], per) if pk else "",
+                           status, ctx))
+        item = {"id": p["id"], "name": p["name"], "cat": p.get("cat", ""),
+                "unit": p["unit"], "prices": prices, "notes": notes}
+        if per and ref:
+            item.update({"per": per, "ref": ref, "packs": packs})
+        out.append(item)
 
     now = datetime.datetime.now(ZoneInfo("Europe/Athens")).strftime("%d/%m/%Y %H:%M")
     with open("prices.json", "w", encoding="utf-8") as f:
         json.dump({"updated": now, "stores": stores, "products": out}, f, ensure_ascii=False, indent=1)
 
     lines = ["## Αποτελέσματα ενημέρωσης τιμών", "", f"Ώρα: {now}", "",
-             "| Προϊόν | Σούπερ μάρκετ | Τιμή | Κατάσταση |", "|---|---|---|---|"]
-    for name, store, price, status, ctx in report:
-        lines.append(f"| {name} | {store} | {'%.2f €' % price if price else '—'} | {status} |")
+             "| Προϊόν | Σούπερ μάρκετ | Τιμή | Ανά μονάδα | Κατάσταση |", "|---|---|---|---|---|"]
+    for name, store, price, unit_txt, status, ctx in report:
+        lines.append(f"| {name} | {store} | {'%.2f €' % price if price else '—'} | {unit_txt} | {status} |")
     lines += ["", "### Λεπτομέρειες (τι «διάβασε» το πρόγραμμα)", ""]
-    for name, store, price, status, ctx in report:
-        clean = ctx.replace("|", "/").replace("`", "'")
+    for name, store, price, unit_txt, status, ctx in report:
+        clean = (ctx or "").replace("|", "/").replace("`", "'")
         lines.append(f"- **{name} – {store}:** `{clean}`")
     summary = "\n".join(lines)
     print(summary)
