@@ -1,5 +1,5 @@
 {
- "updated": "24/12/2026 14:40",
+ "updated": "24/12/2026 14:57",
  "stores": [
   {
    "id": "mas",
@@ -24,7 +24,8 @@
     "mas": 7.2,
     "ab": 7.49,
     "mym": 7.2
-   }
+   },
+   "notes": {}
   },
   {
    "id": "feta-dodoni-xyma",
@@ -35,7 +36,8 @@
     "mas": 14.5,
     "ab": null,
     "mym": null
-   }
+   },
+   "notes": {}
   },
   {
    "id": "gala-koukaki-15-1l",
@@ -43,10 +45,11 @@
    "cat": "Γαλακτοκομικά",
    "unit": "τεμ",
    "prices": {
-    "mas": null,
+    "mas": 1.82,
     "ab": 1.89,
     "mym": 1.82
-   }
+   },
+   "notes": {}
   },
   {
    "id": "chocofull-1l",
@@ -57,7 +60,8 @@
     "mas": 3.12,
     "ab": null,
     "mym": null
-   }
+   },
+   "notes": {}
   },
   {
    "id": "dodoni-straggisto-2-1kg",
@@ -68,7 +72,8 @@
     "mas": 3.94,
     "ab": 4.73,
     "mym": 3.78
-   }
+   },
+   "notes": {}
   },
   {
    "id": "dodoni-straggisto-8-1kg",
@@ -76,10 +81,11 @@
    "cat": "Γαλακτοκομικά",
    "unit": "τεμ",
    "prices": {
-    "mas": null,
+    "mas": 3.94,
     "ab": 4.73,
     "mym": 3.78
-   }
+   },
+   "notes": {}
   },
   {
    "id": "kefir-rodopi-1l",
@@ -90,7 +96,8 @@
     "mas": null,
     "ab": 2.36,
     "mym": 2.34
-   }
+   },
+   "notes": {}
   },
   {
    "id": "tortillas-karamolegos-375",
@@ -98,10 +105,11 @@
    "cat": "Αρτοποιήματα",
    "unit": "τεμ",
    "prices": {
-    "mas": null,
+    "mas": 1.91,
     "ab": 2.01,
     "mym": 1.79
-   }
+   },
+   "notes": {}
   },
   {
    "id": "kypriakes-karamolegos-400",
@@ -112,39 +120,109 @@
     "mas": 1.07,
     "ab": null,
     "mym": 1.01
-   }
+   },
+   "notes": {}
   },
   {
    "id": "soupline-mistral-96",
-   "name": "Soupline Μαλακτικό Mistral 96μεζ. 1,92lt",
+   "name": "Soupline Μαλακτικό Mistral (μεγαλύτερη συσκευασία)",
    "cat": "Καθαριστικά",
    "unit": "τεμ",
    "prices": {
-    "mas": 5.68,
+    "mas": 5.93,
     "ab": 5.76,
     "mym": 5.99
+   },
+   "notes": {},
+   "per": "μεζ",
+   "ref": 96,
+   "packs": {
+    "mas": {
+     "label": "92μεζ. 1,932lt",
+     "size": 92,
+     "price": 5.68,
+     "per_unit": 0.0617
+    },
+    "ab": {
+     "label": "96μεζ. 1,92lt",
+     "size": 96,
+     "price": 5.76,
+     "per_unit": 0.06
+    },
+    "mym": {
+     "label": "96μεζ. 1,92lt",
+     "size": 96,
+     "price": 5.99,
+     "per_unit": 0.0624
+    }
    }
   },
   {
-   "id": "skip-spring-84",
-   "name": "Skip Υγρό Spring Fresh 84μεζ. 3,78lt",
+   "id": "skip-spring-100",
+   "name": "Skip Υγρό Spring Fresh (μεγαλύτερη συσκευασία)",
    "cat": "Καθαριστικά",
    "unit": "τεμ",
    "prices": {
-    "mas": null,
-    "ab": 14.49,
-    "mym": 13.45
+    "mas": 15.98,
+    "ab": 17.25,
+    "mym": 15.3
+   },
+   "notes": {},
+   "per": "μεζ",
+   "ref": 100,
+   "packs": {
+    "mas": {
+     "label": "100μεζ. 4,5lt",
+     "size": 100,
+     "price": 15.98,
+     "per_unit": 0.1598
+    },
+    "ab": {
+     "label": "84μεζ. 3,78lt",
+     "size": 84,
+     "price": 14.49,
+     "per_unit": 0.1725
+    },
+    "mym": {
+     "label": "100μεζ. 4,5lt",
+     "size": 100,
+     "price": 15.3,
+     "per_unit": 0.153
+    }
    }
   },
   {
-   "id": "skip-active-84",
-   "name": "Skip Υγρό Active Clean 84μεζ. 3,78lt",
+   "id": "skip-active-100",
+   "name": "Skip Υγρό Active Clean (μεγαλύτερη συσκευασία)",
    "cat": "Καθαριστικά",
    "unit": "τεμ",
    "prices": {
-    "mas": null,
-    "ab": 14.49,
-    "mym": 13.45
+    "mas": 15.98,
+    "ab": 17.25,
+    "mym": 15.3
+   },
+   "notes": {},
+   "per": "μεζ",
+   "ref": 100,
+   "packs": {
+    "mas": {
+     "label": "100μεζ. 4,5lt",
+     "size": 100,
+     "price": 15.98,
+     "per_unit": 0.1598
+    },
+    "ab": {
+     "label": "84μεζ. 3,78lt",
+     "size": 84,
+     "price": 14.49,
+     "per_unit": 0.1725
+    },
+    "mym": {
+     "label": "100μεζ. 4,5lt",
+     "size": 100,
+     "price": 15.3,
+     "per_unit": 0.153
+    }
    }
   },
   {
@@ -153,9 +231,12 @@
    "cat": "Καθαριστικά",
    "unit": "τεμ",
    "prices": {
-    "mas": null,
+    "mas": 2.23,
     "ab": 2.19,
     "mym": 1.95
+   },
+   "notes": {
+    "mas": "άρωμα Λεμόνι & Λάιμ (ίδια συσκευασία 500ml)"
    }
   },
   {
@@ -164,10 +245,11 @@
    "cat": "Προσωπική φροντίδα",
    "unit": "τεμ",
    "prices": {
-    "mas": null,
+    "mas": 4.98,
     "ab": 5.23,
     "mym": 5.86
-   }
+   },
+   "notes": {}
   }
  ]
 }
