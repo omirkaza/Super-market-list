@@ -77,9 +77,15 @@ def from_meta(raw):
     m = re.search(r'(?is)<meta[^>]+(?:itemprop="price"|property="product:price:amount")[^>]+content="([^"]+)"', raw)
     return to_float(m.group(1)) if m else None
 
+LAST_CTX = {"ctx": ""}
+def _ctx(text, m):
+    a, b = max(0, m.start() - 70), min(len(text), m.end() + 30)
+    return text[a:b]
+
 def extract(raw, store, unit):
     """Επιστρέφει (τιμή, κατάσταση). Κατάσταση: ok / unavailable / notfound"""
     text = page_text(raw)
+    LAST_CTX["ctx"] = f"[μέγεθος σελίδας {len(raw)} χαρ., h1: {'ναι' if '<h1' in raw.lower() else 'όχι'}] " + text[:250]
     head = text[:1500].lower()
     if any(w in head for w in UNAVAILABLE):
         return None, "unavailable"
@@ -87,14 +93,20 @@ def extract(raw, store, unit):
     for pat in rules:
         for m in re.finditer(pat, text):
             v = to_float(m.group(1))
-            if v: return v, "ok"
+            if v:
+                LAST_CTX["ctx"] = _ctx(text, m)
+                return v, "ok"
     if unit == "τεμ":
         v = from_jsonld(raw) or from_meta(raw)
-        if v: return v, "ok"
+        if v:
+            LAST_CTX["ctx"] = "(από τα δομημένα δεδομένα της σελίδας)"
+            return v, "ok"
     if unit == "kg":
         for m in re.finditer(NUM + r"\s*€\s*/\s*κιλ", text):
             v = to_float(m.group(1))
-            if v: return v, "ok"
+            if v:
+                LAST_CTX["ctx"] = _ctx(text, m)
+                return v, "ok"
     for m in re.finditer(FIRST_EURO, text):
         v = to_float(m.group(1))
         if v: return v, "ok"
@@ -155,6 +167,7 @@ def main():
             if not url:
                 prices[s["id"]] = None
                 continue
+            LAST_CTX["ctx"] = ""
             raw, st = fetch(url)
             price, status = (extract(raw, s["id"], p["unit"]) if raw else (None, st))
             if price is None and status != "unavailable":
@@ -166,7 +179,7 @@ def main():
                 if prev:
                     price, status = prev, f"κράτησα την προηγούμενη τιμή ({status})"
             prices[s["id"]] = price
-            report.append((p["name"], s["name"], price, status))
+            report.append((p["name"], s["name"], price, status, LAST_CTX["ctx"]))
             time.sleep(DELAY_SECONDS)
         out.append({"id": p["id"], "name": p["name"], "cat": p.get("cat", ""),
                     "unit": p["unit"], "prices": prices})
@@ -177,8 +190,12 @@ def main():
 
     lines = ["## Αποτελέσματα ενημέρωσης τιμών", "", f"Ώρα: {now}", "",
              "| Προϊόν | Σούπερ μάρκετ | Τιμή | Κατάσταση |", "|---|---|---|---|"]
-    for name, store, price, status in report:
+    for name, store, price, status, ctx in report:
         lines.append(f"| {name} | {store} | {'%.2f €' % price if price else '—'} | {status} |")
+    lines += ["", "### Λεπτομέρειες (τι «διάβασε» το πρόγραμμα)", ""]
+    for name, store, price, status, ctx in report:
+        clean = ctx.replace("|", "/").replace("`", "'")
+        lines.append(f"- **{name} – {store}:** `{clean}`")
     summary = "\n".join(lines)
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
