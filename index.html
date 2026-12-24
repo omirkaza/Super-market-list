@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="el">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a7c5a">
+<title>Οι Τιμές μου – Θεσσαλονίκη</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#1d2733;--muted:#6b7785;--accent:#0a7c5a;--soft:#e3f4ee;--border:#dde3e8;--warn:#b3541e;--warnsoft:#fdf0e6}
+@media (prefers-color-scheme:dark){:root{--bg:#12171c;--card:#1c232b;--text:#e8edf2;--muted:#9aa7b4;--accent:#3ccf98;--soft:#183a2f;--border:#2c3640;--warn:#f0a068;--warnsoft:#3a2a1e}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--accent);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.25rem}
+#banner{font-size:.8rem;margin-top:4px;opacity:.95}
+nav{display:flex;gap:6px;max-width:760px;margin:10px auto 0;padding:0 12px}
+nav button{flex:1;padding:10px;font-weight:600}
+nav button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:1.05rem;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:6px 10px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.small{padding:4px 8px;font-size:.85rem}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=search]{font:inherit;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);width:100%}
+.muted{color:var(--muted);font-size:.85rem}
+.totals{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tot{border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.tot.best{border-color:var(--accent);background:var(--soft)}
+.tot b{display:block;font-size:1.1rem}
+.hl{background:var(--soft);border-radius:10px;padding:10px;margin-top:10px}
+.hl.warn{background:var(--warnsoft)}
+.item{border-top:1px solid var(--border);padding:10px 0}
+.item:first-of-type{border-top:none}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:600}
+.qty{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.qty span{min-width:58px;text-align:center}
+details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4px}
+.row{display:flex;justify-content:space-between;padding:4px 8px;border-radius:6px;font-size:.9rem}
+.row.best{background:var(--soft);font-weight:600}
+.na{color:var(--muted);font-style:italic}
+.res{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);padding:10px 0;flex-wrap:wrap}
+.res .btns{display:flex;gap:6px}
+.cat{font-size:.75rem;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:14px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 10px;padding:10px;border-radius:10px;background:var(--bg)}
+.mini-t{grid-column:1/-1;font-size:.8rem;color:var(--muted);font-weight:600}
+.mini div.r{display:flex;justify-content:space-between;gap:6px;font-size:.88rem;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border)}
+.mini div.r.best{border-color:var(--accent);background:var(--soft);font-weight:600}
+.mini .m{color:var(--muted);font-size:.75rem;font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛒 Οι Τιμές μου – Θεσσαλονίκη</h1>
+  <div id="banner"></div>
+</header>
+<nav role="tablist">
+  <button type="button" role="tab" id="tabList" aria-selected="true">🛒 Η λίστα μου</button>
+  <button type="button" role="tab" id="tabSearch" aria-selected="false">🔍 Αναζήτηση</button>
+</nav>
+<main id="root">
+  <div id="viewList"></div>
+  <div id="viewSearch" hidden>
+    <section class="card">
+      <label for="q" class="muted">Ψάξε προϊόν (π.χ. φέτα, ανανάς, γάλα)</label>
+      <input type="search" id="q" placeholder="Αναζήτηση…" autocomplete="off">
+    </section>
+    <section class="card"><div id="results" aria-live="polite"></div></section>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* ---------- ΔΕΔΟΜΕΝΑ ----------
+     Αργότερα το πρόγραμμα συλλογής τιμών θα γράφει καθημερινά ένα αρχείο prices.json
+     με την ίδια μορφή. Αν δεν βρεθεί, η εφαρμογή χρησιμοποιεί το παρακάτω ΔΕΙΓΜΑ. */
+  const SAMPLE = {
+    updated: null,
+    stores: [
+      {id:"mas", name:"Μασούτης"},
+      {id:"skl", name:"Σκλαβενίτης"},
+      {id:"ab",  name:"ΑΒ Βασιλόπουλος"},
+      {id:"mym", name:"My market"},
+      {id:"kri", name:"Κρητικός"}
+    ],
+    products: [
+      {id:"p1", name:"Γάλα φρέσκο πλήρες 1L", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:1.79,skl:1.82,ab:1.85,mym:1.81,kri:1.80}},
+      {id:"p2", name:"Γιαούρτι στραγγιστό 2% 1kg", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:5.25,skl:5.30,ab:5.35,mym:5.33,kri:null}},
+      {id:"p3", name:"Βούτυρο ανάλατο 250g", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:2.79,skl:3.05,ab:3.08,mym:3.06,kri:2.99}},
+      {id:"p4", name:"Αυγά μεσαία 10τεμ", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:3.49,skl:3.55,ab:3.69,mym:3.59,kri:3.52}},
+      {id:"p5", name:"Φέτα ΠΟΠ χύμα", cat:"Τυριά χύμα", unit:"kg", prices:{mas:9.45,skl:9.90,ab:10.40,mym:9.95,kri:9.80}},
+      {id:"p6", name:"Κασέρι χύμα", cat:"Τυριά χύμα", unit:"kg", prices:{mas:12.90,skl:12.50,ab:13.80,mym:12.95,kri:13.20}},
+      {id:"p7", name:"Γραβιέρα χύμα", cat:"Τυριά χύμα", unit:"kg", prices:{mas:14.90,skl:15.20,ab:16.50,mym:null,kri:15.40}},
+      {id:"p8", name:"Γαλοπούλα καπνιστή χύμα", cat:"Αλλαντικά χύμα", unit:"kg", prices:{mas:11.90,skl:11.50,ab:12.90,mym:11.95,kri:12.20}},
+      {id:"p9", name:"Ζαμπόν χύμα", cat:"Αλλαντικά χύμα", unit:"kg", prices:{mas:9.90,skl:9.70,ab:10.90,mym:9.95,kri:10.10}},
+      {id:"p10",name:"Ανανάς", cat:"Φρούτα & λαχανικά", unit:"τεμ", prices:{mas:2.49,skl:2.59,ab:2.99,mym:2.69,kri:null}},
+      {id:"p11",name:"Μπανάνες", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:1.59,skl:1.65,ab:1.79,mym:1.69,kri:1.62}},
+      {id:"p12",name:"Μήλα Στάρκιν", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:1.95,skl:1.99,ab:2.29,mym:2.05,kri:1.98}},
+      {id:"p13",name:"Ντομάτες", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:2.39,skl:2.40,ab:2.69,mym:2.45,kri:2.49}},
+      {id:"p14",name:"Πατάτες", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:0.69,skl:0.72,ab:0.85,mym:0.75,kri:0.74}},
+      {id:"p15",name:"Ελαιόλαδο εξαιρετικό παρθένο 1L", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:6.60,skl:6.70,ab:6.90,mym:6.75,kri:6.65}},
+      {id:"p16",name:"Μακαρόνια Νο6 500g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:0.65,skl:0.66,ab:0.69,mym:0.66,kri:0.67}},
+      {id:"p17",name:"Ρύζι για πιλάφι 500g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:2.45,skl:2.50,ab:2.60,mym:2.55,kri:2.49}},
+      {id:"p18",name:"Ψωμί τοστ 680g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:1.57,skl:1.58,ab:1.65,mym:1.58,kri:1.60}},
+      {id:"p19",name:"Καφές φίλτρου 250g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:4.78,skl:4.95,ab:5.20,mym:4.99,kri:4.90}},
+      {id:"p20",name:"Στήθος κοτόπουλο φιλέτο", cat:"Κρέας", unit:"kg", prices:{mas:9.40,skl:9.58,ab:9.95,mym:9.60,kri:9.50}},
+      {id:"p21",name:"Κιμάς μοσχαρίσιος", cat:"Κρέας", unit:"kg", prices:{mas:11.90,skl:12.20,ab:12.90,mym:12.40,kri:12.10}},
+      {id:"p22",name:"Χαρτί υγείας 8 ρολά", cat:"Σπίτι", unit:"τεμ", prices:{mas:2.75,skl:2.77,ab:2.77,mym:2.79,kri:2.80}},
+      {id:"p23",name:"Υγρό πιάτων 900ml", cat:"Σπίτι", unit:"τεμ", prices:{mas:2.67,skl:2.99,ab:4.89,mym:3.10,kri:2.95}},
+      {id:"p24",name:"Απορρυπαντικό ρούχων 40μεζ.", cat:"Σπίτι", unit:"τεμ", prices:{mas:9.90,skl:9.50,ab:11.40,mym:9.95,kri:null}}
+    ]
+  };
+
+  const KEY = "timesThess_v2";
+  const $ = id => document.getElementById(id);
+  let DATA = SAMPLE, isSample = true;
+  let state = loadState();
+
+  function loadState(){
+    try{
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if(s && Array.isArray(s.list) && Array.isArray(s.extras)) return s;
+    }catch(e){}
+    return {list:[{id:"p1",qty:2},{id:"p5",qty:0.5},{id:"p10",qty:1},{id:"p8",qty:0.3},{id:"p15",qty:1}], extras:[]};
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const eur = v => (Math.round(v*100)/100).toFixed(2).replace(".", ",") + " €";
+  const ok = v => typeof v === "number" && isFinite(v) && v > 0;
+  const prod = id => DATA.products.find(p => p.id === id);
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ς/g,"σ");
+  const fmtQty = (q,u) => u==="kg" ? (q<1 ? Math.round(q*1000)+" γρ." : String(q).replace(".",",")+" κιλά") : q+" τεμ.";
+  const stepOf = u => u==="kg" ? 0.1 : 1;
+  const unitLbl = u => u==="kg" ? "/κιλό" : "/τεμ.";
+
+  /* ---------- ΥΠΟΛΟΓΙΣΜΟΙ ---------- */
+  function allItems(){
+    return [...state.list, ...state.extras].map(it => ({...it, p: prod(it.id)})).filter(it => it.p);
+  }
+  function cheapest(p){
+    let best = null;
+    DATA.stores.forEach(s => { const v = p.prices[s.id]; if(ok(v) && (!best || v < best.v)) best = {s, v}; });
+    return best;
+  }
+  function storeTotals(items){
+    return DATA.stores.map(s => {
+      let t = 0, miss = 0;
+      items.forEach(it => { const v = it.p.prices[s.id]; ok(v) ? t += v*it.qty : miss++; });
+      return {s, t, miss};
+    });
+  }
+  function miniTotalsHTML(items, title){
+    if(!items.length) return "";
+    const tots = storeTotals(items);
+    const complete = tots.filter(x => x.miss === 0);
+    const best = complete.length ? complete.reduce((a,b) => a.t <= b.t ? a : b) : null;
+    return `<div class="mini"><div class="mini-t">${esc(title)}</div>` +
+      [...tots].sort((x,y) => (x.miss - y.miss) || (x.t - y.t)).map(x => `
+        <div class="r ${best && x.s.id===best.s.id ? "best":""}"><span>${best && x.s.id===best.s.id ? "🏆 ":""}${esc(x.s.name)}</span>
+        <span>${eur(x.t)}${x.miss ? ` <span class="m">(λείπουν ${x.miss})</span>` : ""}</span></div>`).join("") + `</div>`;
+  }
+  function analyse(){
+    const items = allItems();
+    const totals = storeTotals(items);
+    const complete = totals.filter(x => x.miss === 0);
+    const bestSingle = complete.length ? complete.reduce((a,b) => a.t <= b.t ? a : b) : null;
+    let bestPair = null;
+    for(let i=0;i<DATA.stores.length;i++) for(let j=i+1;j<DATA.stores.length;j++){
+      const a = DATA.stores[i], b = DATA.stores[j];
+      let t = 0, okAll = true; const plan = [];
+      for(const it of items){
+        const va = it.p.prices[a.id], vb = it.p.prices[b.id];
+        if(!ok(va) && !ok(vb)){ okAll = false; break; }
+        const useA = ok(va) && (!ok(vb) || va <= vb);
+        t += (useA ? va : vb) * it.qty;
+        plan.push({it, store: useA ? a : b, cost: (useA ? va : vb) * it.qty});
+      }
+      if(okAll && items.length && (!bestPair || t < bestPair.t)) bestPair = {a, b, t, plan};
+    }
+    return {items, totals, bestSingle, bestPair};
+  }
+
+  /* ---------- ΕΜΦΑΝΙΣΗ ---------- */
+  function itemHTML(it, where){
+    const p = it.p, best = cheapest(p);
+    const rows = DATA.stores.map(s => ({s, v:p.prices[s.id]}))
+      .sort((x,y) => (ok(x.v)?x.v:Infinity) - (ok(y.v)?y.v:Infinity))
+      .map(r => `<div class="row ${best && ok(r.v) && r.v===best.v ? "best":""}"><span>${esc(r.s.name)}</span>${ok(r.v) ? `<span>${eur(r.v)}${unitLbl(p.unit)} · ${eur(r.v*it.qty)}</span>` : `<span class="na">δεν υπάρχει</span>`}</div>`).join("");
+    return `<div class="item">
+      <div class="item-top">
+        <div><div class="name">${esc(p.name)}</div>
+          <div class="muted">${best ? `Φθηνότερα: <b>${esc(best.s.name)}</b> ${eur(best.v)}${unitLbl(p.unit)}` : "Καμία τιμή"}</div></div>
+        <div class="qty">
+          <button type="button" class="small" data-act="dec" data-w="${where}" data-id="${p.id}" aria-label="Λιγότερο">−</button>
+          <span>${fmtQty(it.qty,p.unit)}</span>
+          <button type="button" class="small" data-act="inc" data-w="${where}" data-id="${p.id}" aria-label="Περισσότερο">+</button>
+          <button type="button" class="small" data-act="rm" data-w="${where}" data-id="${p.id}" aria-label="Αφαίρεση">✕</button>
+        </div>
+      </div>
+      <details><summary>Τιμές σε όλα τα σούπερ μάρκετ</summary>${rows}</details>
+    </div>`;
+  }
+
+  function renderList(){
+    const A = analyse();
+    const listItems = state.list.map(it => ({...it, p:prod(it.id)})).filter(x=>x.p);
+    const extraItems = state.extras.map(it => ({...it, p:prod(it.id)})).filter(x=>x.p);
+    let summary;
+    if(!A.items.length){
+      summary = `<p class="empty">Η λίστα είναι άδεια. Πήγαινε στην <b>Αναζήτηση</b> για να προσθέσεις προϊόντα.</p>`;
+    } else {
+      const tots = [...A.totals].sort((x,y) => (x.miss - y.miss) || (x.t - y.t)).map(x => `
+        <div class="tot ${A.bestSingle && x.s.id===A.bestSingle.s.id ? "best":""}">
+          <span class="muted">${esc(x.s.name)}</span><b>${eur(x.t)}</b>
+          <span class="muted">${x.miss ? "λείπουν "+x.miss : "όλα διαθέσιμα"}</span></div>`).join("");
+      let single = A.bestSingle
+        ? `<div class="hl">🏆 <b>Ένα κατάστημα:</b> ${esc(A.bestSingle.s.name)} – <b>${eur(A.bestSingle.t)}</b></div>`
+        : `<div class="hl warn">Κανένα σούπερ μάρκετ δεν έχει <b>όλα</b> τα προϊόντα της λίστας.</div>`;
+      let pair = "";
+      if(A.bestPair){
+        const save = A.bestSingle ? A.bestSingle.t - A.bestPair.t : null;
+        const groups = [A.bestPair.a, A.bestPair.b].map(s => {
+          const its = A.bestPair.plan.filter(x => x.store.id===s.id);
+          return its.length ? `<div style="margin-top:6px"><b>${esc(s.name)}</b>: ${its.map(x=>esc(x.it.p.name)).join(", ")}</div>` : "";
+        }).join("");
+        pair = (save===null || save > 0.009) ? `<div class="hl">🔀 <b>Δύο καταστήματα:</b> ${esc(A.bestPair.a.name)} + ${esc(A.bestPair.b.name)} – <b>${eur(A.bestPair.t)}</b>${save!==null ? ` (γλιτώνεις ${eur(save)})` : ""}
+          <details><summary>Τι παίρνω από πού</summary>${groups}</details></div>` : "";
+      }
+      summary = `<div class="totals">${tots}</div>${single}${pair}`;
+    }
+    $("viewList").innerHTML = `
+      <section class="card"><h2>Συνολικό καλάθι (στάνταρ + έξτρα)</h2>${summary}</section>
+      <section class="card"><h2>📋 Στάνταρ λίστα <span class="muted">${listItems.length} προϊόντα</span></h2>
+        ${listItems.length ? listItems.map(it=>itemHTML(it,"list")).join("") : `<p class="empty">Πρόσθεσε προϊόντα από την Αναζήτηση.</p>`}
+      </section>
+      <section class="card"><h2>➕ Έξτρα για αυτή τη φορά ${extraItems.length ? `<button type="button" class="small" data-act="clearx">Καθαρισμός</button>`:""}</h2>
+        ${extraItems.length ? extraItems.map(it=>itemHTML(it,"extras")).join("") : `<p class="empty">Ό,τι χρειάζεσαι μόνο αυτή την εβδομάδα. Πρόσθεσέ το από την Αναζήτηση.</p>`}
+      </section>`;
+  }
+
+  function renderResults(){
+    const q = norm($("q").value.trim());
+    const inList = new Set(state.list.map(x=>x.id)), inX = new Set(state.extras.map(x=>x.id));
+    const res = DATA.products.filter(p => !q || norm(p.name+" "+p.cat).includes(q));
+    $("results").innerHTML = res.length ? `<div class="muted">${res.length} προϊόντα</div>` + res.map(p => {
+      const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id);
+      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)}${b ? ` · από ${eur(b.v)}${unitLbl(p.unit)} (${esc(b.s.name)})` : ""}</div></div>
+        <div class="btns">${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
+        `<button type="button" class="small primary" data-act="addL" data-id="${p.id}">+ Στάνταρ</button>
+         <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}</div></div>`;
+    }).join("") : `<p class="empty">Δεν βρέθηκε προϊόν με «${esc($("q").value)}».</p>`;
+  }
+
+  function render(){ renderList(); if(!$("viewSearch").hidden) renderResults(); }
+
+  /* ---------- ΕΝΕΡΓΕΙΕΣ ---------- */
+  $("root").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]"); if(!b) return;
+    const act = b.dataset.act, id = b.dataset.id, arr = b.dataset.w ? state[b.dataset.w] : null;
+    const p = id ? prod(id) : null;
+    if(act==="addL" || act==="addX"){
+      const target = act==="addL" ? state.list : state.extras;
+      if(!state.list.some(x=>x.id===id) && !state.extras.some(x=>x.id===id))
+        target.push({id, qty: p && p.unit==="kg" ? 0.5 : 1});
+    }
+    if(arr && p){
+      const it = arr.find(x=>x.id===id); const st = stepOf(p.unit);
+      if(it && act==="inc") it.qty = Math.min(99, Math.round((it.qty+st)*10)/10);
+      if(it && act==="dec") it.qty = Math.max(st, Math.round((it.qty-st)*10)/10);
+      if(act==="rm") arr.splice(arr.findIndex(x=>x.id===id),1);
+    }
+    if(act==="clearx") state.extras = [];
+    save(); render();
+  });
+  $("q").addEventListener("input", renderResults);
+  function show(tab){
+    const isList = tab==="list";
+    $("viewList").hidden = !isList; $("viewSearch").hidden = isList;
+    $("tabList").setAttribute("aria-selected", isList); $("tabSearch").setAttribute("aria-selected", !isList);
+    render(); if(!isList) $("q").focus();
+  }
+  $("tabList").addEventListener("click", () => show("list"));
+  $("tabSearch").addEventListener("click", () => show("search"));
+
+  function setBanner(){
+    $("banner").textContent = isSample
+      ? "⚠️ ΔΕΙΓΜΑ τιμών – όχι πραγματικές. Θα συνδεθούν με τα e-shop στο επόμενο βήμα."
+      : "Τιμές ενημερωμένες: " + DATA.updated;
+  }
+
+  /* Δοκιμάζει να φορτώσει πραγματικές τιμές (prices.json) όταν η εφαρμογή είναι online */
+  setBanner(); render();
+  if(location.protocol.startsWith("http")){
+    fetch("prices.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(d => {
+      if(d && Array.isArray(d.stores) && Array.isArray(d.products)){ DATA = d; isSample = false; setBanner(); render(); }
+    }).catch(()=>{});
+  }
+})();
+</script>
+</body>
+</html>
