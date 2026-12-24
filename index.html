@@ -39,18 +39,15 @@ input[type=search]{font:inherit;padding:10px;border:1px solid var(--border);bord
 .qty{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .qty span{min-width:58px;text-align:center}
 details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4px}
-.row{display:flex;justify-content:space-between;padding:4px 8px;border-radius:6px;font-size:.9rem}
+.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding:4px 8px;border-radius:6px;font-size:.9rem}
 .row.best{background:var(--soft);font-weight:600}
+.row .note{flex-basis:100%;font-size:.75rem;color:var(--muted);font-weight:400}
+.oos{color:var(--warn);font-size:.75rem;font-weight:400}
 .na{color:var(--muted);font-style:italic}
 .res{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);padding:10px 0;flex-wrap:wrap}
 .res .btns{display:flex;gap:6px}
 .cat{font-size:.75rem;color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:14px}
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 10px;padding:10px;border-radius:10px;background:var(--bg)}
-.mini-t{grid-column:1/-1;font-size:.8rem;color:var(--muted);font-weight:600}
-.mini div.r{display:flex;justify-content:space-between;gap:6px;font-size:.88rem;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border)}
-.mini div.r.best{border-color:var(--accent);background:var(--soft);font-weight:600}
-.mini .m{color:var(--muted);font-size:.75rem;font-weight:400}
 </style>
 </head>
 <body>
@@ -66,7 +63,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
   <div id="viewList"></div>
   <div id="viewSearch" hidden>
     <section class="card">
-      <label for="q" class="muted">Ψάξε προϊόν (π.χ. φέτα, ανανάς, γάλα)</label>
+      <label for="q" class="muted">Ψάξε προϊόν (π.χ. γάλα, skip, γιαούρτι)</label>
       <input type="search" id="q" placeholder="Αναζήτηση…" autocomplete="off">
     </section>
     <section class="card"><div id="results" aria-live="polite"></div></section>
@@ -76,46 +73,25 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
 <script>
 (function(){
   /* ---------- ΔΕΔΟΜΕΝΑ ----------
-     Αργότερα το πρόγραμμα συλλογής τιμών θα γράφει καθημερινά ένα αρχείο prices.json
-     με την ίδια μορφή. Αν δεν βρεθεί, η εφαρμογή χρησιμοποιεί το παρακάτω ΔΕΙΓΜΑ. */
+     Οι πραγματικές τιμές έρχονται από το prices.json (το γράφει το collect.py μέσω GitHub Actions).
+     Το ΔΕΙΓΜΑ χρησιμοποιείται μόνο αν ανοίξεις το αρχείο χωρίς σύνδεση. */
   const SAMPLE = {
     updated: null,
-    stores: [
-      {id:"mas", name:"Μασούτης"},
-      {id:"skl", name:"Σκλαβενίτης"},
-      {id:"ab",  name:"ΑΒ Βασιλόπουλος"},
-      {id:"mym", name:"My market"},
-      {id:"kri", name:"Κρητικός"}
-    ],
+    stores: [{id:"mas",name:"Μασούτης"},{id:"ab",name:"ΑΒ Βασιλόπουλος"},{id:"mym",name:"My market"}],
     products: [
-      {id:"p1", name:"Γάλα φρέσκο πλήρες 1L", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:1.79,skl:1.82,ab:1.85,mym:1.81,kri:1.80}},
-      {id:"p2", name:"Γιαούρτι στραγγιστό 2% 1kg", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:5.25,skl:5.30,ab:5.35,mym:5.33,kri:null}},
-      {id:"p3", name:"Βούτυρο ανάλατο 250g", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:2.79,skl:3.05,ab:3.08,mym:3.06,kri:2.99}},
-      {id:"p4", name:"Αυγά μεσαία 10τεμ", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:3.49,skl:3.55,ab:3.69,mym:3.59,kri:3.52}},
-      {id:"p5", name:"Φέτα ΠΟΠ χύμα", cat:"Τυριά χύμα", unit:"kg", prices:{mas:9.45,skl:9.90,ab:10.40,mym:9.95,kri:9.80}},
-      {id:"p6", name:"Κασέρι χύμα", cat:"Τυριά χύμα", unit:"kg", prices:{mas:12.90,skl:12.50,ab:13.80,mym:12.95,kri:13.20}},
-      {id:"p7", name:"Γραβιέρα χύμα", cat:"Τυριά χύμα", unit:"kg", prices:{mas:14.90,skl:15.20,ab:16.50,mym:null,kri:15.40}},
-      {id:"p8", name:"Γαλοπούλα καπνιστή χύμα", cat:"Αλλαντικά χύμα", unit:"kg", prices:{mas:11.90,skl:11.50,ab:12.90,mym:11.95,kri:12.20}},
-      {id:"p9", name:"Ζαμπόν χύμα", cat:"Αλλαντικά χύμα", unit:"kg", prices:{mas:9.90,skl:9.70,ab:10.90,mym:9.95,kri:10.10}},
-      {id:"p10",name:"Ανανάς", cat:"Φρούτα & λαχανικά", unit:"τεμ", prices:{mas:2.49,skl:2.59,ab:2.99,mym:2.69,kri:null}},
-      {id:"p11",name:"Μπανάνες", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:1.59,skl:1.65,ab:1.79,mym:1.69,kri:1.62}},
-      {id:"p12",name:"Μήλα Στάρκιν", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:1.95,skl:1.99,ab:2.29,mym:2.05,kri:1.98}},
-      {id:"p13",name:"Ντομάτες", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:2.39,skl:2.40,ab:2.69,mym:2.45,kri:2.49}},
-      {id:"p14",name:"Πατάτες", cat:"Φρούτα & λαχανικά", unit:"kg", prices:{mas:0.69,skl:0.72,ab:0.85,mym:0.75,kri:0.74}},
-      {id:"p15",name:"Ελαιόλαδο εξαιρετικό παρθένο 1L", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:6.60,skl:6.70,ab:6.90,mym:6.75,kri:6.65}},
-      {id:"p16",name:"Μακαρόνια Νο6 500g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:0.65,skl:0.66,ab:0.69,mym:0.66,kri:0.67}},
-      {id:"p17",name:"Ρύζι για πιλάφι 500g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:2.45,skl:2.50,ab:2.60,mym:2.55,kri:2.49}},
-      {id:"p18",name:"Ψωμί τοστ 680g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:1.57,skl:1.58,ab:1.65,mym:1.58,kri:1.60}},
-      {id:"p19",name:"Καφές φίλτρου 250g", cat:"Τρόφιμα", unit:"τεμ", prices:{mas:4.78,skl:4.95,ab:5.20,mym:4.99,kri:4.90}},
-      {id:"p20",name:"Στήθος κοτόπουλο φιλέτο", cat:"Κρέας", unit:"kg", prices:{mas:9.40,skl:9.58,ab:9.95,mym:9.60,kri:9.50}},
-      {id:"p21",name:"Κιμάς μοσχαρίσιος", cat:"Κρέας", unit:"kg", prices:{mas:11.90,skl:12.20,ab:12.90,mym:12.40,kri:12.10}},
-      {id:"p22",name:"Χαρτί υγείας 8 ρολά", cat:"Σπίτι", unit:"τεμ", prices:{mas:2.75,skl:2.77,ab:2.77,mym:2.79,kri:2.80}},
-      {id:"p23",name:"Υγρό πιάτων 900ml", cat:"Σπίτι", unit:"τεμ", prices:{mas:2.67,skl:2.99,ab:4.89,mym:3.10,kri:2.95}},
-      {id:"p24",name:"Απορρυπαντικό ρούχων 40μεζ.", cat:"Σπίτι", unit:"τεμ", prices:{mas:9.90,skl:9.50,ab:11.40,mym:9.95,kri:null}}
+      {id:"gala-koukaki-15-1l", name:"Φάρμα Κουκάκη Φρέσκο Γάλα 1,5% 1lt", cat:"Γαλακτοκομικά", unit:"τεμ", prices:{mas:1.82,ab:1.89,mym:1.82}},
+      {id:"skip-active-100", name:"Skip Υγρό Active Clean (μεγαλύτερη συσκευασία)", cat:"Καθαριστικά", unit:"τεμ", per:"μεζ", ref:100,
+       prices:{mas:15.98,ab:17.25,mym:15.30},
+       packs:{mas:{label:"100μεζ. 4,5lt",size:100,price:15.98,per_unit:0.1598},ab:{label:"84μεζ. 3,78lt",size:84,price:14.49,per_unit:0.1725},mym:{label:"100μεζ. 4,5lt",size:100,price:15.30,per_unit:0.153}}}
     ]
   };
 
-  const KEY = "timesThess_v2";
+  /* Η αρχική στάνταρ λίστα (τα προϊόντα που έδωσες). Μετά αλλάζει ελεύθερα από την εφαρμογή. */
+  const DEFAULT_LIST = ["gala-koukaki-15-1l","chocofull-1l","dodoni-straggisto-2-1kg","dodoni-straggisto-8-1kg",
+    "tortillas-karamolegos-375","kypriakes-karamolegos-400","soupline-mistral-96","skip-spring-100",
+    "skip-active-100","dettol-linen-500","kefir-rodopi-1l","papoutsanis-musk-2x650"];
+
+  const KEY = "timesThess_v3";
   const $ = id => document.getElementById(id);
   let DATA = SAMPLE, isSample = true;
   let state = loadState();
@@ -125,17 +101,23 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
       const s = JSON.parse(localStorage.getItem(KEY));
       if(s && Array.isArray(s.list) && Array.isArray(s.extras)) return s;
     }catch(e){}
-    return {list:[{id:"p1",qty:2},{id:"p5",qty:0.5},{id:"p10",qty:1},{id:"p8",qty:0.3},{id:"p15",qty:1}], extras:[]};
+    return {list: DEFAULT_LIST.map(id => ({id, qty:1})), extras:[]};
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const eur = v => (Math.round(v*100)/100).toFixed(2).replace(".", ",") + " €";
+  const eurU = v => (v < 1 ? v.toFixed(3) : v.toFixed(2)).replace(".", ",") + " €";
   const ok = v => typeof v === "number" && isFinite(v) && v > 0;
   const prod = id => DATA.products.find(p => p.id === id);
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ς/g,"σ");
-  const fmtQty = (q,u) => u==="kg" ? (q<1 ? Math.round(q*1000)+" γρ." : String(q).replace(".",",")+" κιλά") : q+" τεμ.";
-  const stepOf = u => u==="kg" ? 0.1 : 1;
-  const unitLbl = u => u==="kg" ? "/κιλό" : "/τεμ.";
+  const isPer = p => p.per && ok(p.ref);
+  /* Για προϊόντα ανά μεζούρα: 1 «μονάδα» στη λίστα = ref μεζούρες (π.χ. 100) */
+  const fmtQty = (q,p) => isPer(p) ? Math.round(q*p.ref)+" "+p.per+"." :
+    p.unit==="kg" ? (q<1 ? Math.round(q*1000)+" γρ." : String(q).replace(".",",")+" κιλά") : q+" τεμ.";
+  const stepOf = p => p.unit==="kg" ? 0.1 : 1;
+  const unitLbl = p => isPer(p) ? "/"+p.ref+" "+p.per+"." : p.unit==="kg" ? "/κιλό" : "/τεμ.";
+  const pack = (p,sid) => p.packs && p.packs[sid];
+  const inStock = (p,sid) => !(p.stock && p.stock[sid] === false);
 
   /* ---------- ΥΠΟΛΟΓΙΣΜΟΙ ---------- */
   function allItems(){
@@ -146,22 +128,17 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
     DATA.stores.forEach(s => { const v = p.prices[s.id]; if(ok(v) && (!best || v < best.v)) best = {s, v}; });
     return best;
   }
+  function cheapTxt(p, b){
+    const pk = pack(p, b.s.id);
+    return pk ? `<b>${esc(b.s.name)}</b> ${eurU(pk.per_unit)}/${esc(p.per)} (${esc(pk.label)})`
+              : `<b>${esc(b.s.name)}</b> ${eur(b.v)}${unitLbl(p)}`;
+  }
   function storeTotals(items){
     return DATA.stores.map(s => {
       let t = 0, miss = 0;
       items.forEach(it => { const v = it.p.prices[s.id]; ok(v) ? t += v*it.qty : miss++; });
       return {s, t, miss};
     });
-  }
-  function miniTotalsHTML(items, title){
-    if(!items.length) return "";
-    const tots = storeTotals(items);
-    const complete = tots.filter(x => x.miss === 0);
-    const best = complete.length ? complete.reduce((a,b) => a.t <= b.t ? a : b) : null;
-    return `<div class="mini"><div class="mini-t">${esc(title)}</div>` +
-      [...tots].sort((x,y) => (x.miss - y.miss) || (x.t - y.t)).map(x => `
-        <div class="r ${best && x.s.id===best.s.id ? "best":""}"><span>${best && x.s.id===best.s.id ? "🏆 ":""}${esc(x.s.name)}</span>
-        <span>${eur(x.t)}${x.miss ? ` <span class="m">(λείπουν ${x.miss})</span>` : ""}</span></div>`).join("") + `</div>`;
   }
   function analyse(){
     const items = allItems();
@@ -185,18 +162,29 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
   }
 
   /* ---------- ΕΜΦΑΝΙΣΗ ---------- */
+  function rowDetail(p, s, v, qty){
+    const pk = pack(p, s.id);
+    if(pk) return `<span>${esc(pk.label)} · ${eur(pk.price)} · <b>${eurU(pk.per_unit)}/${esc(p.per)}</b></span>`;
+    return `<span>${eur(v)}${unitLbl(p)} · ${eur(v*qty)}</span>`;
+  }
   function itemHTML(it, where){
     const p = it.p, best = cheapest(p);
     const rows = DATA.stores.map(s => ({s, v:p.prices[s.id]}))
       .sort((x,y) => (ok(x.v)?x.v:Infinity) - (ok(y.v)?y.v:Infinity))
-      .map(r => `<div class="row ${best && ok(r.v) && r.v===best.v ? "best":""}"><span>${esc(r.s.name)}</span>${ok(r.v) ? `<span>${eur(r.v)}${unitLbl(p.unit)} · ${eur(r.v*it.qty)}</span>` : `<span class="na">δεν υπάρχει</span>`}</div>`).join("");
+      .map(r => {
+        if(!ok(r.v)) return `<div class="row"><span>${esc(r.s.name)}</span><span class="na">δεν υπάρχει</span></div>`;
+        const note = p.notes && p.notes[r.s.id];
+        const oos = inStock(p, r.s.id) ? "" : ` <span class="oos">χωρίς απόθεμα online</span>`;
+        return `<div class="row ${best && r.v===best.v ? "best":""}"><span>${esc(r.s.name)}${oos}</span>${rowDetail(p, r.s, r.v, it.qty)}${note ? `<span class="note">${esc(note)}</span>` : ""}</div>`;
+      }).join("");
+    const perHint = isPer(p) ? `<div class="muted">Στο καλάθι μετράει το κόστος για ${fmtQty(it.qty,p)} σε κάθε κατάστημα.</div>` : "";
     return `<div class="item">
       <div class="item-top">
         <div><div class="name">${esc(p.name)}</div>
-          <div class="muted">${best ? `Φθηνότερα: <b>${esc(best.s.name)}</b> ${eur(best.v)}${unitLbl(p.unit)}` : "Καμία τιμή"}</div></div>
+          <div class="muted">${best ? "Φθηνότερα: " + cheapTxt(p, best) : "Καμία τιμή"}</div>${perHint}</div>
         <div class="qty">
           <button type="button" class="small" data-act="dec" data-w="${where}" data-id="${p.id}" aria-label="Λιγότερο">−</button>
-          <span>${fmtQty(it.qty,p.unit)}</span>
+          <span>${fmtQty(it.qty,p)}</span>
           <button type="button" class="small" data-act="inc" data-w="${where}" data-id="${p.id}" aria-label="Περισσότερο">+</button>
           <button type="button" class="small" data-act="rm" data-w="${where}" data-id="${p.id}" aria-label="Αφαίρεση">✕</button>
         </div>
@@ -225,12 +213,17 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
         const save = A.bestSingle ? A.bestSingle.t - A.bestPair.t : null;
         const groups = [A.bestPair.a, A.bestPair.b].map(s => {
           const its = A.bestPair.plan.filter(x => x.store.id===s.id);
-          return its.length ? `<div style="margin-top:6px"><b>${esc(s.name)}</b>: ${its.map(x=>esc(x.it.p.name)).join(", ")}</div>` : "";
+          return its.length ? `<div style="margin-top:6px"><b>${esc(s.name)}</b>: ${its.map(x => {
+            const pk = pack(x.it.p, s.id);
+            return esc(x.it.p.name) + (pk ? ` <span class="muted">(${esc(pk.label)})</span>` : "");
+          }).join(", ")}</div>` : "";
         }).join("");
         pair = (save===null || save > 0.009) ? `<div class="hl">🔀 <b>Δύο καταστήματα:</b> ${esc(A.bestPair.a.name)} + ${esc(A.bestPair.b.name)} – <b>${eur(A.bestPair.t)}</b>${save!==null ? ` (γλιτώνεις ${eur(save)})` : ""}
           <details><summary>Τι παίρνω από πού</summary>${groups}</details></div>` : "";
       }
-      summary = `<div class="totals">${tots}</div>${single}${pair}`;
+      const hasPer = A.items.some(it => isPer(it.p));
+      summary = `<div class="totals">${tots}</div>${single}${pair}` +
+        (hasPer ? `<p class="muted">Για απορρυπαντικά/μαλακτικά τα σύνολα υπολογίζονται με το κόστος ανά μεζούρα, ώστε οι διαφορετικές συσκευασίες να συγκρίνονται δίκαια.</p>` : "");
     }
     $("viewList").innerHTML = `
       <section class="card"><h2>Συνολικό καλάθι (στάνταρ + έξτρα)</h2>${summary}</section>
@@ -248,7 +241,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
     const res = DATA.products.filter(p => !q || norm(p.name+" "+p.cat).includes(q));
     $("results").innerHTML = res.length ? `<div class="muted">${res.length} προϊόντα</div>` + res.map(p => {
       const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id);
-      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)}${b ? ` · από ${eur(b.v)}${unitLbl(p.unit)} (${esc(b.s.name)})` : ""}</div></div>
+      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)}${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : ""}</div></div>
         <div class="btns">${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
         `<button type="button" class="small primary" data-act="addL" data-id="${p.id}">+ Στάνταρ</button>
          <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}</div></div>`;
@@ -268,7 +261,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
         target.push({id, qty: p && p.unit==="kg" ? 0.5 : 1});
     }
     if(arr && p){
-      const it = arr.find(x=>x.id===id); const st = stepOf(p.unit);
+      const it = arr.find(x=>x.id===id); const st = stepOf(p);
       if(it && act==="inc") it.qty = Math.min(99, Math.round((it.qty+st)*10)/10);
       if(it && act==="dec") it.qty = Math.max(st, Math.round((it.qty-st)*10)/10);
       if(act==="rm") arr.splice(arr.findIndex(x=>x.id===id),1);
@@ -288,11 +281,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
 
   function setBanner(){
     $("banner").textContent = isSample
-      ? "⚠️ ΔΕΙΓΜΑ τιμών – όχι πραγματικές. Θα συνδεθούν με τα e-shop στο επόμενο βήμα."
-      : "Τιμές ενημερωμένες: " + DATA.updated;
+      ? "⚠️ ΔΕΙΓΜΑ τιμών – άνοιξε την εφαρμογή από τη διεύθυνση του GitHub για πραγματικές τιμές."
+      : "Τιμές από τα e-shop · ενημέρωση: " + DATA.updated;
   }
 
-  /* Δοκιμάζει να φορτώσει πραγματικές τιμές (prices.json) όταν η εφαρμογή είναι online */
   setBanner(); render();
   if(location.protocol.startsWith("http")){
     fetch("prices.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(d => {

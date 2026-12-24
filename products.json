@@ -118,6 +118,8 @@
    "name": "Soupline Μαλακτικό Mistral (μεγαλύτερη συσκευασία)",
    "cat": "Καθαριστικά",
    "unit": "τεμ",
+   "per": "μεζ",
+   "ref": 96,
    "options": {
     "mas": [
      {
@@ -140,15 +142,15 @@
       "url": "https://www.mymarket.gr/soupline-malaktiko-sympyknomeno-mistral-96mez-192l"
      }
     ]
-   },
-   "per": "μεζ",
-   "ref": 96
+   }
   },
   {
    "id": "skip-spring-100",
    "name": "Skip Υγρό Spring Fresh (μεγαλύτερη συσκευασία)",
    "cat": "Καθαριστικά",
    "unit": "τεμ",
+   "per": "μεζ",
+   "ref": 100,
    "options": {
     "mas": [
      {
@@ -181,15 +183,15 @@
       "url": "https://www.mymarket.gr/skip-ygro-aporrypantiko-plyntiriou-spring-fresh-84mez-378lt"
      }
     ]
-   },
-   "per": "μεζ",
-   "ref": 100
+   }
   },
   {
    "id": "skip-active-100",
    "name": "Skip Υγρό Active Clean (μεγαλύτερη συσκευασία)",
    "cat": "Καθαριστικά",
    "unit": "τεμ",
+   "per": "μεζ",
+   "ref": 100,
    "options": {
     "mas": [
      {
@@ -222,9 +224,7 @@
       "url": "https://www.mymarket.gr/skip-ygro-aporrypantiko-rouchon-active-clean-84mez-378lt"
      }
     ]
-   },
-   "per": "μεζ",
-   "ref": 100
+   }
   },
   {
    "id": "dettol-linen-500",

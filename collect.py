@@ -174,7 +174,6 @@ def get_price(url, store, unit):
     time.sleep(DELAY_SECONDS)
     return price, status, LAST_CTX["ctx"]
 
-
 def candidates(p, store_id):
     """Οι συσκευασίες που ελέγχουμε σε ένα κατάστημα, από τη μεγαλύτερη στη μικρότερη."""
     opts = (p.get("options") or {}).get(store_id)
@@ -183,10 +182,8 @@ def candidates(p, store_id):
     url = (p.get("urls") or {}).get(store_id, "").strip()
     return [{"url": url}] if url else []
 
-
 def fmt_unit(v, per):
     return f"{v:.3f} €/{per}" if v < 1 else f"{v:.2f} €/{per}"
-
 
 def main():
     with open("products.json", encoding="utf-8") as f:
@@ -202,7 +199,7 @@ def main():
     stores = cfg["stores"]
     out, report = [], []
     for p in cfg["products"]:
-        prices, notes, packs = {}, {}, {}
+        prices, notes, packs, stock = {}, {}, {}, {}
         per, ref = p.get("per"), p.get("ref")
         for s in stores:
             sid = s["id"]
@@ -211,8 +208,7 @@ def main():
                 prices[sid] = None
                 continue
             chosen, fallback, last = None, None, (None, "notfound", "")
-            # Παίρνουμε τη μεγαλύτερη συσκευασία που είναι διαθέσιμη online.
-            # Αν καμία δεν έχει απόθεμα, κρατάμε τη μεγαλύτερη που δείχνει τιμή.
+            # Η μεγαλύτερη συσκευασία με απόθεμα online. Αν καμία δεν έχει, η μεγαλύτερη που δείχνει τιμή.
             for o in cands:
                 price, status, ctx = get_price(o["url"], sid, p["unit"])
                 last = (price, status, ctx)
@@ -228,6 +224,8 @@ def main():
             if chosen:
                 o, pack_price, status, ctx = chosen
                 value = pack_price
+                if "χωρίς απόθεμα" in status:
+                    stock[sid] = False
                 if per and ref and o.get("size"):
                     unit_price = pack_price / float(o["size"])
                     # Για το συνολικό καλάθι: κόστος για την ίδια ποσότητα σε όλα τα καταστήματα
@@ -251,12 +249,10 @@ def main():
                             packs[sid] = pp
             prices[sid] = value
             pk = packs.get(sid)
-            report.append((p["name"], s["name"],
-                           pk["price"] if pk else value,
-                           fmt_unit(pk["per_unit"], per) if pk else "",
-                           status, ctx))
+            report.append((p["name"], s["name"], pk["price"] if pk else value,
+                           fmt_unit(pk["per_unit"], per) if pk else "", status, ctx))
         item = {"id": p["id"], "name": p["name"], "cat": p.get("cat", ""),
-                "unit": p["unit"], "prices": prices, "notes": notes}
+                "unit": p["unit"], "prices": prices, "notes": notes, "stock": stock}
         if per and ref:
             item.update({"per": per, "ref": ref, "packs": packs})
         out.append(item)
