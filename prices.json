@@ -1,5 +1,5 @@
 {
- "updated": "24/12/2026 14:14",
+ "updated": "24/12/2026 14:40",
  "stores": [
   {
    "id": "mas",
@@ -35,6 +35,138 @@
     "mas": 14.5,
     "ab": null,
     "mym": null
+   }
+  },
+  {
+   "id": "gala-koukaki-15-1l",
+   "name": "Φάρμα Κουκάκη Φρέσκο Γάλα 1,5% 1lt",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 1.89,
+    "mym": 1.82
+   }
+  },
+  {
+   "id": "chocofull-1l",
+   "name": "Φάρμα Κουκάκη Chocofull Γάλα Κακάο 1lt",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 3.12,
+    "ab": null,
+    "mym": null
+   }
+  },
+  {
+   "id": "dodoni-straggisto-2-1kg",
+   "name": "Δωδώνη Γιαούρτι Στραγγιστό 2% 1kg",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 3.94,
+    "ab": 4.73,
+    "mym": 3.78
+   }
+  },
+  {
+   "id": "dodoni-straggisto-8-1kg",
+   "name": "Δωδώνη Γιαούρτι Στραγγιστό 8% 1kg",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 4.73,
+    "mym": 3.78
+   }
+  },
+  {
+   "id": "kefir-rodopi-1l",
+   "name": "ΡΟΔΟΠΗ Κεφίρ 1lt",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 2.36,
+    "mym": 2.34
+   }
+  },
+  {
+   "id": "tortillas-karamolegos-375",
+   "name": "Καραμολέγκος Αξιαγάπιτες Tortillas Μεγάλες 375γρ",
+   "cat": "Αρτοποιήματα",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 2.01,
+    "mym": 1.79
+   }
+  },
+  {
+   "id": "kypriakes-karamolegos-400",
+   "name": "Καραμολέγκος Αξιαγάπιτες Κυπριακές Πίτες 5τεμ. 400γρ",
+   "cat": "Αρτοποιήματα",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 1.07,
+    "ab": null,
+    "mym": 1.01
+   }
+  },
+  {
+   "id": "soupline-mistral-96",
+   "name": "Soupline Μαλακτικό Mistral 96μεζ. 1,92lt",
+   "cat": "Καθαριστικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 5.68,
+    "ab": 5.76,
+    "mym": 5.99
+   }
+  },
+  {
+   "id": "skip-spring-84",
+   "name": "Skip Υγρό Spring Fresh 84μεζ. 3,78lt",
+   "cat": "Καθαριστικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 14.49,
+    "mym": 13.45
+   }
+  },
+  {
+   "id": "skip-active-84",
+   "name": "Skip Υγρό Active Clean 84μεζ. 3,78lt",
+   "cat": "Καθαριστικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 14.49,
+    "mym": 13.45
+   }
+  },
+  {
+   "id": "dettol-linen-500",
+   "name": "Dettol Πολυκαθαριστικό Σπρέι Linen & Aqua Sky 500ml",
+   "cat": "Καθαριστικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 2.19,
+    "mym": 1.95
+   }
+  },
+  {
+   "id": "papoutsanis-musk-2x650",
+   "name": "Papoutsanis Aromatics Αφρόλουτρο Musk 2x650ml",
+   "cat": "Προσωπική φροντίδα",
+   "unit": "τεμ",
+   "prices": {
+    "mas": null,
+    "ab": 5.23,
+    "mym": 5.86
    }
   }
  ]
