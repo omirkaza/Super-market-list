@@ -1,0 +1,35 @@
+{
+ "updated": "24/12/2026 13:54",
+ "stores": [
+  {
+   "id": "mas",
+   "name": "Μασούτης"
+  },
+  {
+   "id": "skl",
+   "name": "Σκλαβενίτης"
+  }
+ ],
+ "products": [
+  {
+   "id": "feta-dodoni-400",
+   "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ 400g",
+   "cat": "Τυριά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 7.2,
+    "skl": null
+   }
+  },
+  {
+   "id": "feta-dodoni-xyma",
+   "name": "Φέτα ΔΩΔΩΝΗ ΠΟΠ χύμα",
+   "cat": "Τυριά χύμα",
+   "unit": "kg",
+   "prices": {
+    "mas": 14.5,
+    "skl": null
+   }
+  }
+ ]
+}
