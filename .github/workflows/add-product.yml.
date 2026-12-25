@@ -1,0 +1,62 @@
+name: Προσθήκη προϊόντος
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  add:
+    # Τρέχει μόνο για τη φόρμα «Νέο προϊόν» και μόνο αν την υπέβαλε ο ιδιοκτήτης του repository
+    if: startsWith(github.event.issue.title, '[Νέο προϊόν]') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Εγκατάσταση
+        run: |
+          pip install requests playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Προσθήκη στον κατάλογο
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python add_product.py
+
+      - name: Ενημέρωση τιμών
+        if: steps.add.outputs.added == 'yes'
+        run: python collect.py
+
+      - name: Αποθήκευση
+        if: steps.add.outputs.added == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add products.json prices.json
+          git commit -m "Νέο προϊόν: ${{ steps.add.outputs.name }}" || exit 0
+          git pull --rebase
+          git push
+
+      - name: Απάντηση και κλείσιμο
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f reply.md ]; then
+            gh issue comment ${{ github.event.issue.number }} --body-file reply.md
+          else
+            gh issue comment ${{ github.event.issue.number }} --body "⚠️ Κάτι πήγε στραβά. Δες το log στο Actions."
+          fi
+          gh issue close ${{ github.event.issue.number }}
