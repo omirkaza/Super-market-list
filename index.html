@@ -23,7 +23,7 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bord
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button.small{padding:4px 8px;font-size:.85rem}
 button:disabled{opacity:.5;cursor:default}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input[type=search]{font:inherit;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);width:100%}
 .muted{color:var(--muted);font-size:.85rem}
 .totals{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
@@ -48,6 +48,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
 .res .btns{display:flex;gap:6px}
 .cat{font-size:.75rem;color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:14px}
+.addnew{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 12px;background:var(--accent);color:#fff}
+a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-top:8px}
+.newcard p{margin:0}
 </style>
 </head>
 <body>
@@ -57,21 +61,31 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
 </header>
 <nav role="tablist">
   <button type="button" role="tab" id="tabList" aria-selected="true">🛒 Η λίστα μου</button>
-  <button type="button" role="tab" id="tabSearch" aria-selected="false">🔍 Αναζήτηση</button>
+  <button type="button" role="tab" id="tabSearch" aria-selected="false">➕ Προσθήκη</button>
 </nav>
 <main id="root">
   <div id="viewList"></div>
   <div id="viewSearch" hidden>
-    <section class="card">
-      <label for="q" class="muted">Ψάξε προϊόν (π.χ. γάλα, skip, γιαούρτι)</label>
-      <input type="search" id="q" placeholder="Αναζήτηση…" autocomplete="off">
+    <section class="card newcard">
+      <h2>Νέο προϊόν</h2>
+      <p class="muted">Βρες το προϊόν στο e-shop του σούπερ μάρκετ, αντέγραψε το link και πρόσθεσέ το εδώ. Εμφανίζεται παρακάτω σε 2–5 λεπτά.</p>
+      <a class="btn big" id="newProduct" target="_blank" rel="noopener">➕ Νέο προϊόν από e-shop</a>
     </section>
-    <section class="card"><div id="results" aria-live="polite"></div></section>
+    <section class="card">
+      <h2>Τα προϊόντα μου</h2>
+      <p class="muted">Ό,τι έχεις ήδη προσθέσει. Βάλ' το στη στάνταρ λίστα ή στα έξτρα.</p>
+      <label for="q" class="muted" style="display:block;margin:8px 0 4px">Φίλτρο</label>
+      <input type="search" id="q" placeholder="π.χ. γάλα, skip, γιαούρτι" autocomplete="off">
+      <div id="results" aria-live="polite" style="margin-top:8px"></div>
+    </section>
   </div>
 </main>
 
 <script>
 (function(){
+  /* Η φόρμα «Νέο προϊόν» στο GitHub. Η προσθήκη γίνεται μόνο από τον λογαριασμό του ιδιοκτήτη. */
+  const NEW_PRODUCT_URL = "https://github.com/omirkaza/Super-market-list/issues/new?template=new-product.yml";
+
   /* ---------- ΔΕΔΟΜΕΝΑ ----------
      Οι πραγματικές τιμές έρχονται από το prices.json (το γράφει το collect.py μέσω GitHub Actions).
      Το ΔΕΙΓΜΑ χρησιμοποιείται μόνο αν ανοίξεις το αρχείο χωρίς σύνδεση. */
@@ -95,6 +109,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
   const $ = id => document.getElementById(id);
   let DATA = SAMPLE, isSample = true;
   let state = loadState();
+  $("newProduct").href = NEW_PRODUCT_URL;
 
   function loadState(){
     try{
@@ -199,7 +214,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
     const extraItems = state.extras.map(it => ({...it, p:prod(it.id)})).filter(x=>x.p);
     let summary;
     if(!A.items.length){
-      summary = `<p class="empty">Η λίστα είναι άδεια. Πήγαινε στην <b>Αναζήτηση</b> για να προσθέσεις προϊόντα.</p>`;
+      summary = `<p class="empty">Η λίστα είναι άδεια. Πήγαινε στην καρτέλα <b>➕ Προσθήκη</b>.</p>`;
     } else {
       const tots = [...A.totals].sort((x,y) => (x.miss - y.miss) || (x.t - y.t)).map(x => `
         <div class="tot ${A.bestSingle && x.s.id===A.bestSingle.s.id ? "best":""}">
@@ -228,10 +243,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
     $("viewList").innerHTML = `
       <section class="card"><h2>Συνολικό καλάθι (στάνταρ + έξτρα)</h2>${summary}</section>
       <section class="card"><h2>📋 Στάνταρ λίστα <span class="muted">${listItems.length} προϊόντα</span></h2>
-        ${listItems.length ? listItems.map(it=>itemHTML(it,"list")).join("") : `<p class="empty">Πρόσθεσε προϊόντα από την Αναζήτηση.</p>`}
+        ${listItems.length ? listItems.map(it=>itemHTML(it,"list")).join("") : `<p class="empty">Πρόσθεσε προϊόντα από την καρτέλα ➕ Προσθήκη.</p>`}
       </section>
       <section class="card"><h2>➕ Έξτρα για αυτή τη φορά ${extraItems.length ? `<button type="button" class="small" data-act="clearx">Καθαρισμός</button>`:""}</h2>
-        ${extraItems.length ? extraItems.map(it=>itemHTML(it,"extras")).join("") : `<p class="empty">Ό,τι χρειάζεσαι μόνο αυτή την εβδομάδα. Πρόσθεσέ το από την Αναζήτηση.</p>`}
+        ${extraItems.length ? extraItems.map(it=>itemHTML(it,"extras")).join("") : `<p class="empty">Ό,τι χρειάζεσαι μόνο αυτή την εβδομάδα. Πρόσθεσέ το από την καρτέλα ➕ Προσθήκη.</p>`}
       </section>`;
   }
 
@@ -241,11 +256,11 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
     const res = DATA.products.filter(p => !q || norm(p.name+" "+p.cat).includes(q));
     $("results").innerHTML = res.length ? `<div class="muted">${res.length} προϊόντα</div>` + res.map(p => {
       const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id);
-      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)}${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : ""}</div></div>
+      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)}${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div></div>
         <div class="btns">${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
         `<button type="button" class="small primary" data-act="addL" data-id="${p.id}">+ Στάνταρ</button>
          <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}</div></div>`;
-    }).join("") : `<p class="empty">Δεν βρέθηκε προϊόν με «${esc($("q").value)}».</p>`;
+    }).join("") : `<p class="empty">Δεν έχεις ακόμα προϊόν με «${esc($("q").value)}».<br>Πρόσθεσέ το με το κουμπί <b>➕ Νέο προϊόν από e-shop</b> παραπάνω.</p>`;
   }
 
   function render(){ renderList(); if(!$("viewSearch").hidden) renderResults(); }
@@ -274,7 +289,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
     const isList = tab==="list";
     $("viewList").hidden = !isList; $("viewSearch").hidden = isList;
     $("tabList").setAttribute("aria-selected", isList); $("tabSearch").setAttribute("aria-selected", !isList);
-    render(); if(!isList) $("q").focus();
+    render();
   }
   $("tabList").addEventListener("click", () => show("list"));
   $("tabSearch").addEventListener("click", () => show("search"));
@@ -285,12 +300,15 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
       : "Τιμές από τα e-shop · ενημέρωση: " + DATA.updated;
   }
 
-  setBanner(); render();
-  if(location.protocol.startsWith("http")){
+  /* Φορτώνει τις πραγματικές τιμές. Ξαναφορτώνει όταν επιστρέφεις στην εφαρμογή (π.χ. μετά τη φόρμα). */
+  function loadPrices(){
+    if(!location.protocol.startsWith("http")) return;
     fetch("prices.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(d => {
       if(d && Array.isArray(d.stores) && Array.isArray(d.products)){ DATA = d; isSample = false; setBanner(); render(); }
     }).catch(()=>{});
   }
+  setBanner(); render(); loadPrices();
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) loadPrices(); });
 })();
 </script>
 </body>
