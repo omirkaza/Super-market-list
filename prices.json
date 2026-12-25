@@ -1,5 +1,5 @@
 {
- "updated": "24/12/2026 15:18",
+ "updated": "25/12/2026 13:24",
  "stores": [
   {
    "id": "mas",
@@ -132,7 +132,9 @@
     "mym": 1.01
    },
    "notes": {},
-   "stock": {}
+   "stock": {
+    "mym": false
+   }
   },
   {
    "id": "soupline-mistral-96",
