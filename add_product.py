@@ -30,7 +30,29 @@ def clean_url(u, store):
         raise ValueError(f"Το link «{u}» δεν είναι από το {ALLOWED[store]}.")
     return u
 
+GENERIC = ("online supermarket", "masoutis", "mymarket", "σκλαβενιτης", "ab βασιλόπουλος", "αρχική")
+
+def name_from_html(raw):
+    """Βρίσκει το όνομα του προϊόντος: πρώτα από τον τίτλο της σελίδας (<h1>), μετά από og:title / <title>.
+    Αγνοεί γενικούς τίτλους όπως «Online SuperMarket | Masoutis»."""
+    cands = []
+    for m in re.finditer(r"(?is)<h1[^>]*>(.*?)</h1>", raw):
+        cands.append(re.sub(r"(?s)<[^>]+>", " ", m.group(1)))
+    m = re.search(r'(?is)<meta[^>]+property="og:title"[^>]+content="([^"]+)"', raw)
+    if m: cands.append(m.group(1))
+    m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
+    if m: cands.append(m.group(1))
+    for c in cands:
+        t = re.sub(r"\s+", " ", htmllib.unescape(c)).strip()
+        parts = [x.strip() for x in t.split("|")]
+        parts = [x for x in parts if x and x.lower() not in ("ab", "mymarket.gr", "masoutis", "σκλαβενιτης")]
+        t = " ".join(parts).strip()
+        if len(t) >= 4 and not any(g in t.lower() for g in GENERIC):
+            return t[:120]
+    return ""
+
 def page_title(url):
+    raw = ""
     try:
         import requests
         from collect import HEADERS, TIMEOUT
@@ -38,21 +60,15 @@ def page_title(url):
         r.encoding = r.encoding or "utf-8"
         raw = r.text
     except Exception:
-        raw = ""
-    if "<title" not in raw.lower():
+        pass
+    name = name_from_html(raw)
+    if not name:   # η σελίδα φτιάχνεται με JavaScript (π.χ. Μασούτης): άνοιγμα σε κανονικό browser
         try:
             from collect import render
-            raw = render(url) or raw
+            name = name_from_html(render(url) or "")
         except Exception:
             pass
-    m = re.search(r'(?is)<meta[^>]+property="og:title"[^>]+content="([^"]+)"', raw) or \
-        re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
-    if not m:
-        return ""
-    t = re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip()
-    parts = [x.strip() for x in t.split("|")]
-    parts = [x for x in parts if x and x.lower() not in ("ab", "mymarket.gr", "masoutis", "σκλαβενιτης")]
-    return " ".join(parts)
+    return name
 
 def slug(name, existing):
     s = unicodedata.normalize("NFC", name.lower()).translate(GREEK)
@@ -86,7 +102,7 @@ def main():
         for opts in (p.get("options") or {}).values():
             known |= {o.get("url") for o in opts}
         if any(u and u in known for u in urls.values()):
-            open("reply.md", "w", encoding="utf-8").write(f"ℹ️ Το προϊόν υπάρχει ήδη: **{p['name']}**. Το βρίσκεις στην Αναζήτηση.")
+            open("reply.md", "w", encoding="utf-8").write(f"ℹ️ Το προϊόν υπάρχει ήδη: **{p['name']}**. Το βρίσκεις στο **➕ Προσθήκη → Τα προϊόντα μου**.")
             out("added", "no"); return
 
     name = section(body, "Όνομα (προαιρετικό)")
@@ -112,7 +128,7 @@ def main():
     open("reply.md", "w", encoding="utf-8").write(
         f"✅ Προστέθηκε: **{name}** ({cat}{', χύμα/κιλό' if unit == 'kg' else ''})\n\n"
         f"Σούπερ μάρκετ: {', '.join(stores)}\n\n"
-        "Οι τιμές ενημερώθηκαν. Άνοιξε την εφαρμογή → **Αναζήτηση** για να το βάλεις στη λίστα σου.")
+        "Οι τιμές ενημερώθηκαν. Άνοιξε την εφαρμογή → **➕ Προσθήκη → Τα προϊόντα μου** για να το βάλεις στη λίστα σου.")
     out("added", "yes")
     out("name", re.sub(r"[\r\n]", " ", name))
 
