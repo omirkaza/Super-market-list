@@ -45,12 +45,12 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
 .oos{color:var(--warn);font-size:.75rem;font-weight:400}
 .na{color:var(--muted);font-style:italic}
 .res{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);padding:10px 0;flex-wrap:wrap}
-.res .btns{display:flex;gap:6px}
+.res .btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .cat{font-size:.75rem;color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:14px}
-.addnew{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 a.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 12px;background:var(--accent);color:#fff}
 a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-top:8px}
+a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text)}
 .newcard p{margin:0}
 </style>
 </head>
@@ -73,7 +73,7 @@ a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-
     </section>
     <section class="card">
       <h2>Τα προϊόντα μου</h2>
-      <p class="muted">Ό,τι έχεις ήδη προσθέσει. Βάλ' το στη στάνταρ λίστα ή στα έξτρα.</p>
+      <p class="muted">Βάλ' τα στη στάνταρ λίστα ή στα έξτρα. Με το <b>🔗 + σούπερ μάρκετ</b> προσθέτεις links από άλλο σούπερ μάρκετ στο ίδιο προϊόν.</p>
       <label for="q" class="muted" style="display:block;margin:8px 0 4px">Φίλτρο</label>
       <input type="search" id="q" placeholder="π.χ. γάλα, skip, γιαούρτι" autocomplete="off">
       <div id="results" aria-live="polite" style="margin-top:8px"></div>
@@ -85,6 +85,8 @@ a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-
 (function(){
   /* Η φόρμα «Νέο προϊόν» στο GitHub. Η προσθήκη γίνεται μόνο από τον λογαριασμό του ιδιοκτήτη. */
   const NEW_PRODUCT_URL = "https://github.com/omirkaza/Super-market-list/issues/new?template=new-product.yml";
+  const addStoreUrl = p => NEW_PRODUCT_URL + "&existing=" + encodeURIComponent(p.id) +
+    "&title=" + encodeURIComponent("[Νέο προϊόν] + σούπερ μάρκετ: " + p.name);
 
   /* ---------- ΔΕΔΟΜΕΝΑ ----------
      Οι πραγματικές τιμές έρχονται από το prices.json (το γράφει το collect.py μέσω GitHub Actions).
@@ -133,6 +135,7 @@ a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-
   const unitLbl = p => isPer(p) ? "/"+p.ref+" "+p.per+"." : p.unit==="kg" ? "/κιλό" : "/τεμ.";
   const pack = (p,sid) => p.packs && p.packs[sid];
   const inStock = (p,sid) => !(p.stock && p.stock[sid] === false);
+  const storesWith = p => DATA.stores.filter(s => ok(p.prices[s.id])).length;
 
   /* ---------- ΥΠΟΛΟΓΙΣΜΟΙ ---------- */
   function allItems(){
@@ -255,9 +258,11 @@ a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-
     const inList = new Set(state.list.map(x=>x.id)), inX = new Set(state.extras.map(x=>x.id));
     const res = DATA.products.filter(p => !q || norm(p.name+" "+p.cat).includes(q));
     $("results").innerHTML = res.length ? `<div class="muted">${res.length} προϊόντα</div>` + res.map(p => {
-      const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id);
-      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)}${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div></div>
-        <div class="btns">${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
+      const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id), n = storesWith(p);
+      const link = (!isPer(p) && !isSample && n < DATA.stores.length)
+        ? `<a class="link" href="${esc(addStoreUrl(p))}" target="_blank" rel="noopener">🔗 + σούπερ μάρκετ</a>` : "";
+      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)} · ${n}/${DATA.stores.length} σούπερ μάρκετ${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div></div>
+        <div class="btns">${link}${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
         `<button type="button" class="small primary" data-act="addL" data-id="${p.id}">+ Στάνταρ</button>
          <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}</div></div>`;
     }).join("") : `<p class="empty">Δεν έχεις ακόμα προϊόν με «${esc($("q").value)}».<br>Πρόσθεσέ το με το κουμπί <b>➕ Νέο προϊόν από e-shop</b> παραπάνω.</p>`;
