@@ -1,5 +1,5 @@
 {
- "updated": "26/12/2026 13:09",
+ "updated": "26/12/2026 13:38",
  "stores": [
   {
    "id": "mas",
@@ -290,7 +290,7 @@
    "prices": {
     "mas": 8.54,
     "ab": null,
-    "mym": null
+    "mym": 5.58
    },
    "notes": {},
    "stock": {}
