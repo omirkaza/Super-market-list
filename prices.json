@@ -1,5 +1,5 @@
 {
- "updated": "25/12/2026 13:37",
+ "updated": "26/12/2026 12:25",
  "stores": [
   {
    "id": "mas",
@@ -265,6 +265,19 @@
     "mas": 4.98,
     "ab": 5.23,
     "mym": 5.86
+   },
+   "notes": {},
+   "stock": {}
+  },
+  {
+   "id": "online-supermarket",
+   "name": "Online SuperMarket",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 3.99,
+    "ab": null,
+    "mym": null
    },
    "notes": {},
    "stock": {}

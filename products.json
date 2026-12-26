@@ -253,6 +253,17 @@
     "ab": "https://www.ab.gr/el/eshop/Eidi-prosopikis-peripoiisis/Frontida-somatos/Afroloytra-Afrontoys/Afroloytro-Musk-2x650ml/p/7726224",
     "mym": "https://www.mymarket.gr/papoytsanis-aromatics-afroloutro-me-aroma-musk-2x650gr"
    }
+  },
+  {
+   "id": "online-supermarket",
+   "name": "Online SuperMarket",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/fage-total-giaourti-straggisto-2--lipara-xwris-gloutenh-1kg?2007409",
+    "ab": "",
+    "mym": ""
+   }
   }
  ]
 }
