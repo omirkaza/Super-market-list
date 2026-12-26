@@ -1,0 +1,52 @@
+name: "➕ Νέο προϊόν"
+description: "Πρόσθεσε προϊόν στην εφαρμογή με τα links από τα e-shop"
+title: "[Νέο προϊόν]"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Επικόλλησε **όσα links έχεις** (αρκεί και ένα). Το όνομα το βρίσκει μόνο του από τη σελίδα.
+        Σε 2–5 λεπτά το προϊόν θα εμφανιστεί στην **Αναζήτηση** της εφαρμογής.
+  - type: input
+    id: mas
+    attributes:
+      label: "Link Μασούτη"
+      placeholder: "https://www.masoutis.gr/categories/item/..."
+  - type: input
+    id: ab
+    attributes:
+      label: "Link ΑΒ Βασιλόπουλου"
+      placeholder: "https://www.ab.gr/el/eshop/..."
+  - type: input
+    id: mym
+    attributes:
+      label: "Link My market"
+      placeholder: "https://www.mymarket.gr/..."
+  - type: input
+    id: name
+    attributes:
+      label: "Όνομα (προαιρετικό)"
+      description: "Άφησέ το κενό για να το πάρει από τη σελίδα."
+  - type: dropdown
+    id: cat
+    attributes:
+      label: "Κατηγορία"
+      options:
+        - Γαλακτοκομικά
+        - Τυριά
+        - Αλλαντικά
+        - Κρέας & ψάρια
+        - Φρούτα & λαχανικά
+        - Αρτοποιήματα
+        - Τρόφιμα
+        - Ποτά & αναψυκτικά
+        - Καθαριστικά
+        - Προσωπική φροντίδα
+        - Άλλο
+      default: 6
+  - type: checkboxes
+    id: bulk
+    attributes:
+      label: "Τύπος"
+      options:
+        - label: "Χύμα προϊόν (τιμή ανά κιλό)"
