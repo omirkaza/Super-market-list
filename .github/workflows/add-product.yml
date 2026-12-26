@@ -46,17 +46,24 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add products.json prices.json
           git commit -m "Νέο προϊόν: ${{ steps.add.outputs.name }}" || exit 0
-          git pull --rebase
-          git push
+          # Αν στο μεταξύ έτρεξε η ημερήσια ενημέρωση τιμών, κρατάμε τη δική μας (νεότερη) έκδοση
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
 
       - name: Απάντηση και κλείσιμο
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f reply.md ]; then
-            gh issue comment ${{ github.event.issue.number }} --body-file reply.md
-          else
-            gh issue comment ${{ github.event.issue.number }} --body "⚠️ Κάτι πήγε στραβά. Δες το log στο Actions."
+          if [ "${{ job.status }}" != "success" ]; then
+            echo "⚠️ Το προϊόν δεν αποθηκεύτηκε λόγω σφάλματος. Δοκίμασε ξανά σε λίγα λεπτά." > reply.md
           fi
+          if [ ! -f reply.md ]; then
+            echo "⚠️ Κάτι πήγε στραβά. Δες το log στο Actions." > reply.md
+          fi
+          gh issue comment ${{ github.event.issue.number }} --body-file reply.md
           gh issue close ${{ github.event.issue.number }}
+
