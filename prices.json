@@ -1,5 +1,5 @@
 {
- "updated": "26/12/2026 12:52",
+ "updated": "26/12/2026 13:09",
  "stores": [
   {
    "id": "mas",
@@ -276,6 +276,19 @@
    "unit": "τεμ",
    "prices": {
     "mas": 3.99,
+    "ab": null,
+    "mym": null
+   },
+   "notes": {},
+   "stock": {}
+  },
+  {
+   "id": "swiffer-ygra-panakia-katharismoy-gia-to-patoma-me-",
+   "name": "Swiffer Υγρά Πανάκια Καθαρισμού Για Το Πάτωμα Με Άρωμα Λεμόνι 24τεμ.",
+   "cat": "Καθαριστικά",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 8.54,
     "ab": null,
     "mym": null
    },
