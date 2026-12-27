@@ -1,5 +1,5 @@
 {
- "updated": "26/12/2026 13:38",
+ "updated": "27/12/2026 13:01",
  "stores": [
   {
    "id": "mas",
@@ -143,11 +143,13 @@
    "unit": "τεμ",
    "prices": {
     "mas": 5.93,
-    "ab": 5.76,
+    "ab": 3.94,
     "mym": 5.99
    },
    "notes": {},
-   "stock": {},
+   "stock": {
+    "ab": false
+   },
    "per": "μεζ",
    "ref": 96,
    "packs": {
@@ -160,8 +162,8 @@
     "ab": {
      "label": "96μεζ. 1,92lt",
      "size": 96,
-     "price": 5.76,
-     "per_unit": 0.06
+     "price": 3.94,
+     "per_unit": 0.041
     },
     "mym": {
      "label": "96μεζ. 1,92lt",
