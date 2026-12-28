@@ -51,6 +51,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
 a.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 12px;background:var(--accent);color:#fff}
 a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-top:8px}
 a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text)}
+a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:3px 8px}
 .newcard p{margin:0}
 </style>
 <link rel="manifest" href="manifest.json">
@@ -87,13 +88,45 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
     </section>
   </div>
 </main>
-
 <script>
 (function(){
   /* Η φόρμα «Νέο προϊόν» στο GitHub. Η προσθήκη γίνεται μόνο από τον λογαριασμό του ιδιοκτήτη. */
   const NEW_PRODUCT_URL = "https://github.com/omirkaza/Super-market-list/issues/new?template=new-product.yml";
   const addStoreUrl = p => NEW_PRODUCT_URL + "&existing=" + encodeURIComponent(p.id) +
     "&title=" + encodeURIComponent("[Νέο προϊόν] + σούπερ μάρκετ: " + p.name);
+
+  /* ---------- ΣΚΛΑΒΕΝΙΤΗΣ ----------
+     Ο Σκλαβενίτης δεν επιτρέπει αυτόματη συλλογή τιμών, οπότε το κουμπί ανοίγει
+     τη σελίδα του προϊόντος (ή την αναζήτηση του Σκλαβενίτη) για να δεις την τιμή εσύ. */
+  const SKL = "https://www.sklavenitis.gr";
+  const SKL_LINKS = {
+    "feta-dodoni-400": SKL + "/katigories/turokomika-futika-anapliromata/feta-leyka-tyria/feta/feta-dodoni-pop-400gr-1624764/",
+    "gala-koukaki-15-1l": SKL + "/katigories/galata-rofimata-chymoi-psygeioy/galata-psygeioy/galata-agelados-freska/farma-koukaki-fresko-gala-elafru-1lt-243959-1815455/",
+    "dodoni-straggisto-2-1kg": SKL + "/katigories/giaoyrtia-kremes-galaktos-epidorpia-psygeioy/giaoyrtia/giaoyrtia-agelados-straggista/dodoni-giaourti-straggisto-2-1kg-232607-5140090/",
+    "dodoni-straggisto-8-1kg": SKL + "/giaoyrtia-kremes-galaktos-epidorpia-psygeioy/giaoyrtia/giaoyrtia-agelados-straggista/dodoni-giaourti-straggisto-8-1kg-232610/",
+    "kefir-rodopi-1l": SKL + "/galata-rofimata-chymoi-psygeioy/galata-psygeioy/xynogala-kefir-ariani/rodopi-kefir-1lt-1478894/",
+    "tortillas-karamolegos-375": SKL + "/en/katigories/bakery-pastry/pitas-tortillas-pinsa/tortillas/karamolegos-axiagapites-pites-tortigia-6tem-375gr-1557499/",
+    "kypriakes-karamolegos-400": SKL + "/katigories/eidi-artozacharoplasteioy/pites-tortigies-pinsa/kypriakes-pites/karamolegos-axiagapites-kupriakes-pites-5tem-400gr-1175741/",
+    "skip-spring-100": SKL + "/katigories/aporrypantika-eidi-katharismoy/aporrypantika-roychon/aporrypantika-roychon-ygra/skip-ugro-spring-fresh-100pluseis-1700298/",
+    "papoutsanis-musk-2x650": SKL + "/katigories/kallyntika-eidi-prosopikis-ygieinis/frontida-somatos/afroloutra-dous/papoutsanis-aromatics-musk-afroloutro-vegan-2x650ml-1617668/",
+    "tahini-makedoniko-espresso-330": SKL + "/katigories/eidi-proinoy-rofimata/pralines-tachini-fystikovoytyro/tachini/makedoniko-tahini-espresso-horis-glouteni-330gr-1577365/",
+    "kefir-koukaki-330": SKL + "/galata-rofimata-chymoi-psygeioy/galata-psygeioy/xynogala-kefir-ariani/farma-koukaki-kefir-330ml-243966/",
+    "glykopatates-kokkines": SKL + "/freska-froyta-lachanika/lachanika/patates-glykopatates-kolokasia-giam/glukopatates-kokkines-eghories-7081938/",
+    "myrtila-eisagogis-125": SKL + "/freska-froyta-lachanika/froyta/fraoyles-vatomoyra/murtila-eisagogis-125gr/",
+    "zagori-anthrakoucho-rodakino-4x330": SKL + "/anapsyktika-nera-chymoi/nera/anthrakoycha-nera/zagori-sparkling-nero-anthrakouho-rodakino-horis-zahari-4x330ml-1550500/",
+    "zagori-anthrakoucho-lemoni-6x330": SKL + "/anapsyktika-nera-chymoi/nera/anthrakouha-nera-me-geuseis/zagori-sparkling-nero-anthrakouho-lemoni-horis-zahari-6x330ml-1550496/",
+    "alterra-vatomoura-300": SKL + "/katigories/katepsygmena/katepsygmenes-lachanika-froyta/froyta-chymoi-katepsygmena/vatomouro-alterra-300g-1167083/"
+  };
+  /* Για τα υπόλοιπα (δεν βρέθηκε η ίδια ακριβώς συσκευασία/άρωμα): αναζήτηση στον Σκλαβενίτη */
+  const SKL_QUERY = {
+    "feta-dodoni-xyma":"Δωδώνη φέτα", "chocofull-1l":"Chocofull", "online-supermarket":"Total στραγγιστό 2% 1kg",
+    "soupline-mistral-96":"Soupline Mistral", "skip-active-100":"Skip Active Clean",
+    "dettol-linen-500":"Dettol Linen", "swiffer-ygra-panakia-katharismoy-gia-to-patoma-me-":"Swiffer υγρά λεμόνι",
+    "tahini-makedoniko-olikis-sokolata-300":"Μακεδονικό ταχίνι ολικής σοκολάτα", "alterra-myrtilo-300":"Alterra μύρτιλο"
+  };
+  const sklUrl = p => SKL_LINKS[p.id] || (SKL + "/apotelesmata-anazitisis/?Query=" +
+    encodeURIComponent(SKL_QUERY[p.id] || String(p.name).replace(/\(.*?\)/g, "").trim().split(/\s+/).slice(0, 3).join(" ")));
+  const sklLink = p => `<a class="skl" href="${esc(sklUrl(p))}" target="_blank" rel="noopener">🔎 Δες στον Σκλαβενίτη ↗</a>`;
 
   /* ---------- ΔΕΔΟΜΕΝΑ ----------
      Οι πραγματικές τιμές έρχονται από το prices.json (το γράφει το collect.py μέσω GitHub Actions).
@@ -128,6 +161,7 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
     return {list: DEFAULT_LIST.map(id => ({id, qty:1})), extras:[]};
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const eur = v => (Math.round(v*100)/100).toFixed(2).replace(".", ",") + " €";
   const eurU = v => (v < 1 ? v.toFixed(3) : v.toFixed(2)).replace(".", ",") + " €";
@@ -206,7 +240,8 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
     return `<div class="item">
       <div class="item-top">
         <div><div class="name">${esc(p.name)}</div>
-          <div class="muted">${best ? "Φθηνότερα: " + cheapTxt(p, best) : "Καμία τιμή"}</div>${perHint}</div>
+          <div class="muted">${best ? "Φθηνότερα: " + cheapTxt(p, best) : "Καμία τιμή"}</div>${perHint}
+          <div>${sklLink(p)}</div></div>
         <div class="qty">
           <button type="button" class="small" data-act="dec" data-w="${where}" data-id="${p.id}" aria-label="Λιγότερο">−</button>
           <span>${fmtQty(it.qty,p)}</span>
@@ -217,7 +252,6 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
       <details><summary>Τιμές σε όλα τα σούπερ μάρκετ</summary>${rows}</details>
     </div>`;
   }
-
   function renderList(){
     const A = analyse();
     const listItems = state.list.map(it => ({...it, p:prod(it.id)})).filter(x=>x.p);
@@ -248,7 +282,8 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
       }
       const hasPer = A.items.some(it => isPer(it.p));
       summary = `<div class="totals">${tots}</div>${single}${pair}` +
-        (hasPer ? `<p class="muted">Για απορρυπαντικά/μαλακτικά τα σύνολα υπολογίζονται με το κόστος ανά μεζούρα, ώστε οι διαφορετικές συσκευασίες να συγκρίνονται δίκαια.</p>` : "");
+        (hasPer ? `<p class="muted">Για απορρυπαντικά/μαλακτικά τα σύνολα υπολογίζονται με το κόστος ανά μεζούρα, ώστε οι διαφορετικές συσκευασίες να συγκρίνονται δίκαια.</p>` : "") +
+        `<p class="muted">Ο Σκλαβενίτης δεν μπαίνει στα σύνολα· δες τον με το κουμπί 🔎 σε κάθε προϊόν.</p>`;
     }
     $("viewList").innerHTML = `
       <section class="card"><h2>Συνολικό καλάθι (στάνταρ + έξτρα)</h2>${summary}</section>
@@ -259,7 +294,6 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
         ${extraItems.length ? extraItems.map(it=>itemHTML(it,"extras")).join("") : `<p class="empty">Ό,τι χρειάζεσαι μόνο αυτή την εβδομάδα. Πρόσθεσέ το από την καρτέλα ➕ Προσθήκη.</p>`}
       </section>`;
   }
-
   function renderResults(){
     const q = norm($("q").value.trim());
     const inList = new Set(state.list.map(x=>x.id)), inX = new Set(state.extras.map(x=>x.id));
@@ -268,13 +302,12 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
       const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id), n = storesWith(p);
       const link = (!isPer(p) && !isSample && n < DATA.stores.length)
         ? `<a class="link" href="${esc(addStoreUrl(p))}" target="_blank" rel="noopener">🔗 + σούπερ μάρκετ</a>` : "";
-      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)} · ${n}/${DATA.stores.length} σούπερ μάρκετ${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div></div>
+      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)} · ${n}/${DATA.stores.length} σούπερ μάρκετ${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div>${sklLink(p)}</div>
         <div class="btns">${link}${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
         `<button type="button" class="small primary" data-act="addL" data-id="${p.id}">+ Στάνταρ</button>
          <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}</div></div>`;
     }).join("") : `<p class="empty">Δεν έχεις ακόμα προϊόν με «${esc($("q").value)}».<br>Πρόσθεσέ το με το κουμπί <b>➕ Νέο προϊόν από e-shop</b> παραπάνω.</p>`;
   }
-
   function render(){ renderList(); if(!$("viewSearch").hidden) renderResults(); }
 
   /* ---------- ΕΝΕΡΓΕΙΕΣ ---------- */
@@ -311,7 +344,6 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
       ? "⚠️ ΔΕΙΓΜΑ τιμών – άνοιξε την εφαρμογή από τη διεύθυνση του GitHub για πραγματικές τιμές."
       : "Τιμές από τα e-shop · ενημέρωση: " + DATA.updated;
   }
-
   /* Φορτώνει τις πραγματικές τιμές. Ξαναφορτώνει όταν επιστρέφεις στην εφαρμογή (π.χ. μετά τη φόρμα). */
   function loadPrices(){
     if(!location.protocol.startsWith("http")) return;
