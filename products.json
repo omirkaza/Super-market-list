@@ -261,8 +261,8 @@
    "unit": "τεμ",
    "urls": {
     "mas": "https://www.masoutis.gr/categories/item/fage-total-giaourti-straggisto-2--lipara-xwris-gloutenh-1kg?2007409",
-    "ab": "",
-    "mym": ""
+    "ab": "https://www.ab.gr/el/eshop/Galaktokomika-Fytika-Rofimata-and-Eidi-Psygeioy/Giaoyrtia/Leyka-giaoyrtia/Giaoyrti-Straggisto-2-1kg/p/7079032",
+    "mym": "https://www.mymarket.gr/fage-total-straggisto-giaourti-2-lipara-1kg"
    }
   },
   {
@@ -272,8 +272,107 @@
    "unit": "τεμ",
    "urls": {
     "mas": "https://www.masoutis.gr/categories/item/swiffer-ugra-panakia-katharismou-gia-to-patwma-me-arwma-lemoni-24tem?4096145",
+    "ab": "https://www.ab.gr/el/eshop/Katharistika-Chartika-and-eidi-spitioy/Axesoyar-katharismoy/Skoypes-Sfoyggaristres-Koyvades/Ygra-Panakia-Patomatos-Lemoni-16-8-Temachia-Doro/p/7657925",
+    "mym": "https://www.mymarket.gr/swiffer-ygra-panakia-gia-to-patoma-giga-pack-24tem"
+   }
+  },
+  {
+   "id": "kefir-koukaki-330",
+   "name": "Φάρμα Κουκάκη Κεφίρ 330ml",
+   "cat": "Γαλακτοκομικά",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/farma-koukakh-kefir-330ml?2495380",
+    "ab": "https://www.ab.gr/el/eshop/Galaktokomika-Fytika-Rofimata-and-Eidi-Psygeioy/Gala-and-Fytika-Rofimata/Fresko-gala/Kefir-330ml/p/7771901",
+    "mym": "https://www.mymarket.gr/koukaki-kefir-330ml"
+   }
+  },
+  {
+   "id": "tahini-makedoniko-espresso-330",
+   "name": "Μακεδονικό Ταχίνι με Espresso 330g",
+   "cat": "Πρωινό",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/makedoniko-taxini-me-espresso-xwris-gloutenh-330gr?3903333",
     "ab": "",
-    "mym": "https://www.mymarket.gr/swiffer-ygra-panakia-me-aroma-lemoni-10tem"
+    "mym": ""
+   }
+  },
+  {
+   "id": "tahini-makedoniko-olikis-sokolata-300",
+   "name": "Μακεδονικό Ταχίνι Ολικής Άλεσης με Μαύρη Σοκολάτα 300g",
+   "cat": "Πρωινό",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/makedoniko-taxini-olikhs-alesews-me-maurh-sokolata-xwris-gloutenh-300gr?4123402",
+    "ab": "https://www.ab.gr/el/eshop/Proino-snacking-and-rofimata/Pralina-Fystikovoytyro-and-Tachini/Tachini-Olikis-Alesis-Mayri-Sokolata-300g/p/7755478",
+    "mym": "https://www.mymarket.gr/makedoniko-tachini-olikis-me-sokolata-choris-glouteni-300gr"
+   }
+  },
+  {
+   "id": "glykopatates-kokkines",
+   "name": "Γλυκοπατάτες Κόκκινες Ελληνικές",
+   "cat": "Φρούτα & Λαχανικά",
+   "unit": "kg",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/glukopatates-kokkines-ellhnikes-a%CE%84-poiothta-?2053890",
+    "ab": "",
+    "mym": "https://www.mymarket.gr/glykopatates-kokkines-ellinikes-poiotita-a-timi-kilou"
+   }
+  },
+  {
+   "id": "alterra-myrtilo-300",
+   "name": "Alterra Μύρτιλο Κατεψυγμένο 300g",
+   "cat": "Κατεψυγμένα",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "",
+    "ab": "",
+    "mym": "https://www.mymarket.gr/alterra-myrtilo-katepsygmeno-300gr"
+   }
+  },
+  {
+   "id": "myrtila-eisagogis-125",
+   "name": "Μύρτιλα Εισαγωγής 125g",
+   "cat": "Φρούτα & Λαχανικά",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/blueberries-murtila-eisagwghs-a%CE%84-poiothta-suskeuasia-125gr-?3327509",
+    "ab": "https://www.ab.gr/el/eshop/Oporopoleio/Froyta/Fraoyles-Vatomoyra/Myrtilla-Eisagogis-125g/p/7150245",
+    "mym": "https://www.mymarket.gr/myrtilo-eisagogis-125gr"
+   }
+  },
+  {
+   "id": "zagori-anthrakoucho-rodakino-4x330",
+   "name": "Ζαγόρι Ανθρακούχο Νερό Ροδάκινο 4x330ml",
+   "cat": "Νερά & Αναψυκτικά",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "",
+    "ab": "",
+    "mym": "https://www.mymarket.gr/zagori-anthrakoucho-nero-rodakino-4x330ml"
+   }
+  },
+  {
+   "id": "zagori-anthrakoucho-lemoni-6x330",
+   "name": "Ζαγόρι Ανθρακούχο Νερό Λεμόνι 6x330ml",
+   "cat": "Νερά & Αναψυκτικά",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "",
+    "ab": "https://www.ab.gr/el/eshop/Kava-anapsyktika-nera-xiroi-karpoi/Anapsyktika/Soda-Tonik-Mixers/Anthrakoycho-Nero-Lemoni-Koyti-6x330ml/p/7626030",
+    "mym": "https://www.mymarket.gr/zagori-anthrakoucho-nero-lemoni-6x330ml"
+   }
+  },
+  {
+   "id": "alterra-vatomoura-300",
+   "name": "Alterra Βατόμουρα Ολόκληρα Κατεψυγμένα 300g",
+   "cat": "Κατεψυγμένα",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/alterra-batomoura-oloklhra-300gr?3226313",
+    "ab": "",
+    "mym": "https://www.mymarket.gr/alterra-vatomouro-kokkino-olokliro-katepsygmeno-300gr"
    }
   }
  ]
