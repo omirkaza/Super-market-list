@@ -53,6 +53,13 @@ a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-
 a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text)}
 .newcard p{margin:0}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Τιμές μου">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <header>
@@ -315,6 +322,11 @@ a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);bord
   setBanner(); render(); loadPrices();
   document.addEventListener("visibilitychange", () => { if(!document.hidden) loadPrices(); });
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
