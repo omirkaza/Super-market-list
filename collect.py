@@ -36,7 +36,32 @@ STORE_RULES = {
 # Αλυσίδες που δείχνουν τιμή ακόμα κι όταν το προϊόν δεν έχει απόθεμα online
 KEEP_PRICE_WHEN_OOS = {"mym", "ab"}
 
-LAST_CTX = {"ctx": ""}
+LAST_CTX = {"ctx": "", "disc": None}
+
+PCT = r"(?<![\d.,])[-−–]\s?(\d{1,2})\s?%"     # σήμα έκπτωσης, π.χ. «-25%»
+
+def pct_off(old, new):
+    if old and new and old > new and old < new * 4:
+        p = round((old - new) / old * 100)
+        return p if 3 <= p <= 80 else None
+    return None
+
+def detect_discount(text, m, v):
+    """Ψάχνει ένδειξη έκπτωσης κοντά στην τιμή: «-25%» ή παλιά (διαγραμμένη) τιμή δίπλα στη νέα."""
+    best = None
+    win = text[max(0, m.start() - 300): m.end() + 80]
+    for x in re.finditer(PCT, win):
+        p = int(x.group(1))
+        if 3 <= p <= 80:
+            best = max(best or 0, p)
+    # Παλιά τιμή ακριβώς μετά τη νέα (π.χ. «€ 2 15 € 2,65»), όχι τιμή κιλού/λίτρου
+    after = text[m.end(): m.end() + 30]
+    x = re.match(r"\s*(?:€\s*(\d{1,3}\s*[.,]?\s*\d{2})|" + NUM + r"\s*€)(?!\s*(?:/|τιμή|ανά))", after, re.I)
+    if x:
+        old = to_float(x.group(1) or x.group(2))
+        p = pct_off(old, v)
+        if p: best = max(best or 0, p)
+    return best
 
 def to_float(s):
     s = s.strip()
@@ -112,11 +137,15 @@ def extract(raw, store, unit):
         for m in re.finditer(pat, text):
             v = to_float(m.group(1))
             if v:
+                LAST_CTX["disc"] = detect_discount(text, m, v)
                 # Μασούτης σε προσφορά: «2.65€ 2.15€» -> η δεύτερη είναι η τελική τιμή
                 if store == "mas" and unit == "τεμ":
                     nxt = re.match(r"\s*" + NUM + r"\s*€(?!\s*/)", text[m.end():m.end() + 20])
                     if nxt and to_float(nxt.group(1)) and to_float(nxt.group(1)) < v:
-                        v = to_float(nxt.group(1))
+                        new = to_float(nxt.group(1))
+                        p = pct_off(v, new)
+                        if p: LAST_CTX["disc"] = max(LAST_CTX["disc"] or 0, p)
+                        v = new
                 LAST_CTX["ctx"] = _ctx(text, m)
                 return v, okst
     if unit == "τεμ":
@@ -164,7 +193,7 @@ def fetch(url):
 
 def get_price(url, store, unit):
     """Διαβάζει μία σελίδα προϊόντος. Επιστρέφει (τιμή, κατάσταση, τι διάβασε)."""
-    LAST_CTX["ctx"] = ""
+    LAST_CTX["ctx"] = ""; LAST_CTX["disc"] = None
     raw, st = fetch(url)
     price, status = (extract(raw, store, unit) if raw else (None, st))
     if price is None and status == "notfound" or (raw is None and price is None):
@@ -172,7 +201,7 @@ def get_price(url, store, unit):
         if rendered:
             price, status = extract(rendered, store, unit)
     time.sleep(DELAY_SECONDS)
-    return price, status, LAST_CTX["ctx"]
+    return price, status, LAST_CTX["ctx"], (LAST_CTX["disc"] if price else None)
 
 def candidates(p, store_id):
     """Οι συσκευασίες που ελέγχουμε σε ένα κατάστημα, από τη μεγαλύτερη στη μικρότερη."""
@@ -199,7 +228,7 @@ def main():
     stores = cfg["stores"]
     out, report = [], []
     for p in cfg["products"]:
-        prices, notes, packs, stock = {}, {}, {}, {}
+        prices, notes, packs, stock, disc = {}, {}, {}, {}, {}
         per, ref = p.get("per"), p.get("ref")
         for s in stores:
             sid = s["id"]
@@ -207,23 +236,26 @@ def main():
             if not cands:
                 prices[sid] = None
                 continue
-            chosen, fallback, last = None, None, (None, "notfound", "")
+            chosen, fallback, last = None, None, (None, "notfound", "", None)
             # Η μεγαλύτερη συσκευασία με απόθεμα online. Αν καμία δεν έχει, η μεγαλύτερη που δείχνει τιμή.
             for o in cands:
-                price, status, ctx = get_price(o["url"], sid, p["unit"])
-                last = (price, status, ctx)
+                price, status, ctx, dsc = get_price(o["url"], sid, p["unit"])
+                last = (price, status, ctx, dsc)
                 if price is None:
                     continue
                 if "χωρίς απόθεμα" not in status:
-                    chosen = (o, price, status, ctx)
+                    chosen = (o, price, status, ctx, dsc)
                     break
                 if fallback is None:
-                    fallback = (o, price, status, ctx)
+                    fallback = (o, price, status, ctx, dsc)
             chosen = chosen or fallback
 
             if chosen:
-                o, pack_price, status, ctx = chosen
+                o, pack_price, status, ctx, dsc = chosen
                 value = pack_price
+                if dsc:
+                    disc[sid] = dsc
+                    status += f" · έκπτωση -{dsc}%"
                 if "χωρίς απόθεμα" in status:
                     stock[sid] = False
                 if per and ref and o.get("size"):
@@ -252,7 +284,7 @@ def main():
             report.append((p["name"], s["name"], pk["price"] if pk else value,
                            fmt_unit(pk["per_unit"], per) if pk else "", status, ctx))
         item = {"id": p["id"], "name": p["name"], "cat": p.get("cat", ""),
-                "unit": p["unit"], "prices": prices, "notes": notes, "stock": stock}
+                "unit": p["unit"], "prices": prices, "notes": notes, "stock": stock, "disc": disc}
         if per and ref:
             item.update({"per": per, "ref": ref, "packs": packs})
         out.append(item)

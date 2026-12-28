@@ -53,6 +53,10 @@ a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-
 a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text)}
 a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:3px 8px}
 .newcard p{margin:0}
+.deal{display:inline-block;margin-left:4px;font-size:.72rem;font-weight:700;color:#fff;background:#d6336c;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.row .dtag{color:#d6336c;font-weight:700}
+button.del{color:var(--warn);border-color:var(--warn)}
+.hidden-box{margin-top:12px;border-top:1px solid var(--border);padding-top:8px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -81,7 +85,7 @@ a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-d
     </section>
     <section class="card">
       <h2>Τα προϊόντα μου</h2>
-      <p class="muted">Βάλ' τα στη στάνταρ λίστα ή στα έξτρα. Με το <b>🔗 + σούπερ μάρκετ</b> προσθέτεις links από άλλο σούπερ μάρκετ στο ίδιο προϊόν.</p>
+      <p class="muted">Βάλ' τα στη στάνταρ λίστα ή στα έξτρα. Με το <b>🔗 + σούπερ μάρκετ</b> προσθέτεις links από άλλο σούπερ μάρκετ στο ίδιο προϊόν. Με το <b>🗑</b> διαγράφεις όσα δεν χρειάζεσαι.</p>
       <label for="q" class="muted" style="display:block;margin:8px 0 4px">Φίλτρο</label>
       <input type="search" id="q" placeholder="π.χ. γάλα, skip, γιαούρτι" autocomplete="off">
       <div id="results" aria-live="polite" style="margin-top:8px"></div>
@@ -156,9 +160,9 @@ a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-d
   function loadState(){
     try{
       const s = JSON.parse(localStorage.getItem(KEY));
-      if(s && Array.isArray(s.list) && Array.isArray(s.extras)) return s;
+      if(s && Array.isArray(s.list) && Array.isArray(s.extras)){ if(!Array.isArray(s.hidden)) s.hidden = []; return s; }
     }catch(e){}
-    return {list: DEFAULT_LIST.map(id => ({id, qty:1})), extras:[]};
+    return {list: DEFAULT_LIST.map(id => ({id, qty:1})), extras:[], hidden:[]};
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
@@ -177,6 +181,13 @@ a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-d
   const pack = (p,sid) => p.packs && p.packs[sid];
   const inStock = (p,sid) => !(p.stock && p.stock[sid] === false);
   const storesWith = p => DATA.stores.filter(s => ok(p.prices[s.id])).length;
+
+  /* ---------- ΕΚΠΤΩΣΕΙΣ ----------
+     Ένδειξη στον τίτλο όταν κάποιο σούπερ μάρκετ έχει έκπτωση τουλάχιστον DEAL_MIN %. */
+  const DEAL_MIN = 20;
+  const discOf = (p,sid) => (p.disc && ok(p.disc[sid])) ? p.disc[sid] : 0;
+  const dealBadges = p => DATA.stores.filter(s => discOf(p,s.id) >= DEAL_MIN && ok(p.prices[s.id]))
+    .map(s => `<span class="deal">🏷️ -${discOf(p,s.id)}% ${esc(s.name)}</span>`).join("");
 
   /* ---------- ΥΠΟΛΟΓΙΣΜΟΙ ---------- */
   function allItems(){
@@ -234,12 +245,14 @@ a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-d
         if(!ok(r.v)) return `<div class="row"><span>${esc(r.s.name)}</span><span class="na">δεν υπάρχει</span></div>`;
         const note = p.notes && p.notes[r.s.id];
         const oos = inStock(p, r.s.id) ? "" : ` <span class="oos">χωρίς απόθεμα online</span>`;
-        return `<div class="row ${best && r.v===best.v ? "best":""}"><span>${esc(r.s.name)}${oos}</span>${rowDetail(p, r.s, r.v, it.qty)}${note ? `<span class="note">${esc(note)}</span>` : ""}</div>`;
+        const d = discOf(p, r.s.id);
+        const dt = d ? ` <span class="dtag">-${d}%</span>` : "";
+        return `<div class="row ${best && r.v===best.v ? "best":""}"><span>${esc(r.s.name)}${dt}${oos}</span>${rowDetail(p, r.s, r.v, it.qty)}${note ? `<span class="note">${esc(note)}</span>` : ""}</div>`;
       }).join("");
     const perHint = isPer(p) ? `<div class="muted">Στο καλάθι μετράει το κόστος για ${fmtQty(it.qty,p)} σε κάθε κατάστημα.</div>` : "";
     return `<div class="item">
       <div class="item-top">
-        <div><div class="name">${esc(p.name)}</div>
+        <div><div class="name">${esc(p.name)}${dealBadges(p)}</div>
           <div class="muted">${best ? "Φθηνότερα: " + cheapTxt(p, best) : "Καμία τιμή"}</div>${perHint}
           <div>${sklLink(p)}</div></div>
         <div class="qty">
@@ -297,16 +310,22 @@ a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-d
   function renderResults(){
     const q = norm($("q").value.trim());
     const inList = new Set(state.list.map(x=>x.id)), inX = new Set(state.extras.map(x=>x.id));
-    const res = DATA.products.filter(p => !q || norm(p.name+" "+p.cat).includes(q));
+    const hid = new Set(state.hidden);
+    const res = DATA.products.filter(p => !hid.has(p.id) && (!q || norm(p.name+" "+p.cat).includes(q)));
+    const hiddenP = DATA.products.filter(p => hid.has(p.id));
+    const hiddenHTML = hiddenP.length ? `<details class="hidden-box"><summary>🗑 Κρυμμένα προϊόντα (${hiddenP.length})</summary>` +
+      hiddenP.map(p => `<div class="res"><span>${esc(p.name)}</span><button type="button" class="small" data-act="unhide" data-id="${p.id}">↩ Επαναφορά</button></div>`).join("") +
+      `</details>` : "";
     $("results").innerHTML = res.length ? `<div class="muted">${res.length} προϊόντα</div>` + res.map(p => {
       const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id), n = storesWith(p);
       const link = (!isPer(p) && !isSample && n < DATA.stores.length)
         ? `<a class="link" href="${esc(addStoreUrl(p))}" target="_blank" rel="noopener">🔗 + σούπερ μάρκετ</a>` : "";
-      return `<div class="res"><div><div class="name">${esc(p.name)}</div><div class="cat">${esc(p.cat)} · ${n}/${DATA.stores.length} σούπερ μάρκετ${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div>${sklLink(p)}</div>
+      return `<div class="res"><div><div class="name">${esc(p.name)}${dealBadges(p)}</div><div class="cat">${esc(p.cat)} · ${n}/${DATA.stores.length} σούπερ μάρκετ${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div>${sklLink(p)}</div>
         <div class="btns">${link}${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
         `<button type="button" class="small primary" data-act="addL" data-id="${p.id}">+ Στάνταρ</button>
-         <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}</div></div>`;
-    }).join("") : `<p class="empty">Δεν έχεις ακόμα προϊόν με «${esc($("q").value)}».<br>Πρόσθεσέ το με το κουμπί <b>➕ Νέο προϊόν από e-shop</b> παραπάνω.</p>`;
+         <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}
+        <button type="button" class="small del" data-act="hide" data-id="${p.id}" aria-label="Διαγραφή ${esc(p.name)}" title="Διαγραφή">🗑</button></div></div>`;
+    }).join("") + hiddenHTML : `<p class="empty">Δεν έχεις ακόμα προϊόν με «${esc($("q").value)}».<br>Πρόσθεσέ το με το κουμπί <b>➕ Νέο προϊόν από e-shop</b> παραπάνω.</p>` + hiddenHTML;
   }
   function render(){ renderList(); if(!$("viewSearch").hidden) renderResults(); }
 
@@ -327,6 +346,13 @@ a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-d
       if(act==="rm") arr.splice(arr.findIndex(x=>x.id===id),1);
     }
     if(act==="clearx") state.extras = [];
+    if(act==="hide" && p){
+      if(!confirm("Να διαγραφεί το «" + p.name + "»;\n\nΘα φύγει από τη λίστα και την Προσθήκη. Μπορείς να το επαναφέρεις από τα «Κρυμμένα προϊόντα» στο κάτω μέρος.")) return;
+      state.list = state.list.filter(x => x.id !== id);
+      state.extras = state.extras.filter(x => x.id !== id);
+      if(!state.hidden.includes(id)) state.hidden.push(id);
+    }
+    if(act==="unhide") state.hidden = state.hidden.filter(x => x !== id);
     save(); render();
   });
   $("q").addEventListener("input", renderResults);
