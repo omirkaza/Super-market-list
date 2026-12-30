@@ -1,5 +1,5 @@
 {
- "updated": "30/12/2026 13:39",
+ "updated": "30/12/2026 19:17",
  "stores": [
   {
    "id": "mas",
@@ -52,11 +52,13 @@
    "unit": "τεμ",
    "prices": {
     "mas": 1.82,
-    "ab": 1.89,
+    "ab": 4.9,
     "mym": 1.82
    },
    "notes": {},
-   "stock": {},
+   "stock": {
+    "ab": false
+   },
    "disc": {}
   },
   {
@@ -150,11 +152,13 @@
    "unit": "τεμ",
    "prices": {
     "mas": 5.93,
-    "ab": 5.76,
+    "ab": 3.94,
     "mym": 5.99
    },
    "notes": {},
-   "stock": {},
+   "stock": {
+    "ab": false
+   },
    "disc": {},
    "per": "μεζ",
    "ref": 96,
@@ -168,8 +172,8 @@
     "ab": {
      "label": "96μεζ. 1,92lt",
      "size": 96,
-     "price": 5.76,
-     "per_unit": 0.06
+     "price": 3.94,
+     "per_unit": 0.041
     },
     "mym": {
      "label": "96μεζ. 1,92lt",
@@ -392,11 +396,13 @@
    "unit": "τεμ",
    "prices": {
     "mas": 1.79,
-    "ab": 2.69,
+    "ab": 1.96,
     "mym": 2.59
    },
    "notes": {},
-   "stock": {},
+   "stock": {
+    "ab": false
+   },
    "disc": {
     "mas": 15
    }
@@ -446,6 +452,34 @@
    "disc": {
     "mym": 50
    }
+  },
+  {
+   "id": "giotis-kouvertoura-125",
+   "name": "Γιώτης Κουβερτούρα 125γρ",
+   "cat": "Ζαχαροπλαστική",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 2.24,
+    "ab": 1.88,
+    "mym": 2.1
+   },
+   "notes": {},
+   "stock": {},
+   "disc": {}
+  },
+  {
+   "id": "giotis-stagones-100",
+   "name": "Γιώτης Κουβερτούρα σε Σταγόνες 100γρ",
+   "cat": "Ζαχαροπλαστική",
+   "unit": "τεμ",
+   "prices": {
+    "mas": 1.74,
+    "ab": 1.74,
+    "mym": 1.53
+   },
+   "notes": {},
+   "stock": {},
+   "disc": {}
   }
  ]
 }
