@@ -37,13 +37,12 @@ select{font:inherit;font-size:.85rem;padding:5px 8px;border:1px solid var(--bord
 .tot b{display:block;font-size:1.1rem}
 .hl{background:var(--soft);border-radius:10px;padding:10px;margin-top:10px}
 .hl.warn{background:var(--warnsoft)}
-/* Λίστες */
 .lists{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:2px}
 .chip{white-space:nowrap;border-radius:999px;padding:7px 12px;font-weight:600;font-size:.9rem}
 .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .chip .cnt{font-weight:400;opacity:.8;font-size:.8rem}
 .chip.add{border-style:dashed;color:var(--accent)}
-/* Κάρτες προϊόντων με εναλλασσόμενα χρώματα */
+/* Κάρτες προϊόντων: εναλλαγή μπλε / πράσινο */
 .items>.item,.items>.res{background:var(--c1);border-left:4px solid var(--b1);border-radius:10px;padding:10px 12px;margin:8px 0}
 .items>.item:nth-child(even),.items>.res:nth-child(even){background:var(--c2);border-left-color:var(--b2)}
 .item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -120,35 +119,41 @@ button.del{color:var(--warn);border-color:var(--warn)}
 
   /* ---------- ΣΚΛΑΒΕΝΙΤΗΣ ----------
      Ο Σκλαβενίτης δεν επιτρέπει αυτόματη συλλογή τιμών, οπότε το κουμπί ανοίγει
-     τη σελίδα του προϊόντος (ή την αναζήτηση του Σκλαβενίτη) για να δεις την τιμή εσύ. */
+     τη σελίδα του προϊόντος (ή αναζήτηση με τα προϊόντα της εταιρείας) για να δεις την τιμή εσύ. */
   const SKL = "https://www.sklavenitis.gr";
   const SKL_LINKS = {
     "feta-dodoni-400": SKL + "/katigories/turokomika-futika-anapliromata/feta-leyka-tyria/feta/feta-dodoni-pop-400gr-1624764/",
     "gala-koukaki-15-1l": SKL + "/katigories/galata-rofimata-chymoi-psygeioy/galata-psygeioy/galata-agelados-freska/farma-koukaki-fresko-gala-elafru-1lt-243959-1815455/",
     "dodoni-straggisto-2-1kg": SKL + "/katigories/giaoyrtia-kremes-galaktos-epidorpia-psygeioy/giaoyrtia/giaoyrtia-agelados-straggista/dodoni-giaourti-straggisto-2-1kg-232607-5140090/",
     "dodoni-straggisto-8-1kg": SKL + "/giaoyrtia-kremes-galaktos-epidorpia-psygeioy/giaoyrtia/giaoyrtia-agelados-straggista/dodoni-giaourti-straggisto-8-1kg-232610/",
+    "online-supermarket": SKL + "/katigories/giaoyrtia-kremes-galaktos-epidorpia-psygeioy/giaoyrtia/giaoyrtia-agelados-straggista/total-giaourti-straggisto-2-1kg-3232626/",
     "kefir-rodopi-1l": SKL + "/galata-rofimata-chymoi-psygeioy/galata-psygeioy/xynogala-kefir-ariani/rodopi-kefir-1lt-1478894/",
+    "kefir-koukaki-330": SKL + "/galata-rofimata-chymoi-psygeioy/galata-psygeioy/xynogala-kefir-ariani/farma-koukaki-kefir-330ml-243966/",
     "tortillas-karamolegos-375": SKL + "/en/katigories/bakery-pastry/pitas-tortillas-pinsa/tortillas/karamolegos-axiagapites-pites-tortigia-6tem-375gr-1557499/",
     "kypriakes-karamolegos-400": SKL + "/katigories/eidi-artozacharoplasteioy/pites-tortigies-pinsa/kypriakes-pites/karamolegos-axiagapites-kupriakes-pites-5tem-400gr-1175741/",
+    "soupline-mistral-96": SKL + "/katigories/aporrypantika-eidi-katharismoy/aporrypantika-roychon/malaktika-roychon-enischytika-aromatos/malakt-soupline-symp-mistral-96pl-1714546/",
     "skip-spring-100": SKL + "/katigories/aporrypantika-eidi-katharismoy/aporrypantika-roychon/aporrypantika-roychon-ygra/skip-ugro-spring-fresh-100pluseis-1700298/",
+    "skip-active-100": SKL + "/katigories/aporrypantika-eidi-katharismoy/aporrypantika-roychon/aporrypantika-roychon-ygra/skip-ugro-active-clean-100pluseis-1700296/",
+    "dettol-linen-500": SKL + "/katigories/aporrypantika-eidi-katharismoy/katharistika-genikis-chrisis/katharistika-gia-oles-tis-epifaneies/dettol-power-fresh-adivaktiridiako-polukatharistiko-sprei-gia-oles-tis-epifaneies-lemoni-laim-500ml-1184594/",
+    "swiffer-ygra-panakia-katharismoy-gia-to-patoma-me-": SKL + "/katigories/aporrypantika-eidi-katharismoy/synerga-katharismoy/xeskonopana-sfoyggaropana/swiffer-ugra-panakia-katharismou-antallaktika-10tem-1650952/",
     "papoutsanis-musk-2x650": SKL + "/katigories/kallyntika-eidi-prosopikis-ygieinis/frontida-somatos/afroloutra-dous/papoutsanis-aromatics-musk-afroloutro-vegan-2x650ml-1617668/",
     "tahini-makedoniko-espresso-330": SKL + "/katigories/eidi-proinoy-rofimata/pralines-tachini-fystikovoytyro/tachini/makedoniko-tahini-espresso-horis-glouteni-330gr-1577365/",
-    "kefir-koukaki-330": SKL + "/galata-rofimata-chymoi-psygeioy/galata-psygeioy/xynogala-kefir-ariani/farma-koukaki-kefir-330ml-243966/",
     "glykopatates-kokkines": SKL + "/freska-froyta-lachanika/lachanika/patates-glykopatates-kolokasia-giam/glukopatates-kokkines-eghories-7081938/",
     "myrtila-eisagogis-125": SKL + "/freska-froyta-lachanika/froyta/fraoyles-vatomoyra/murtila-eisagogis-125gr/",
     "zagori-anthrakoucho-rodakino-4x330": SKL + "/anapsyktika-nera-chymoi/nera/anthrakoycha-nera/zagori-sparkling-nero-anthrakouho-rodakino-horis-zahari-4x330ml-1550500/",
     "zagori-anthrakoucho-lemoni-6x330": SKL + "/anapsyktika-nera-chymoi/nera/anthrakouha-nera-me-geuseis/zagori-sparkling-nero-anthrakouho-lemoni-horis-zahari-6x330ml-1550496/",
-    "alterra-vatomoura-300": SKL + "/katigories/katepsygmena/katepsygmenes-lachanika-froyta/froyta-chymoi-katepsygmena/vatomouro-alterra-300g-1167083/"
+    "alterra-vatomoura-300": SKL + "/katigories/katepsygmena/katepsygmena-lachanika-froyta/froyta-chymoi-katepsygmena/vatomouro-alterra-300g-1167083/",
+    "giotis-kouvertoura-125": SKL + "/katigories/trofima-pantopoleioy/ulika-zaharoplastikis/kouvertoures-stagones/giotis-kouvertoura-me-54-kakao-horis-glouteni-125gr-1594548/",
+    "giotis-stagones-100": SKL + "/trofima-pantopoleioy/ylika-mageirikis-zacharoplastikis/kouvertoures-stagones/giotis-kouvertoura-ugeias-stagones-100gr-221672/"
   };
-  /* Για τα υπόλοιπα (δεν βρέθηκε η ίδια ακριβώς συσκευασία/άρωμα): αναζήτηση στον Σκλαβενίτη */
+  /* Για όσα δεν υπάρχουν στον Σκλαβενίτη: αναζήτηση με όλα τα προϊόντα της ίδιας εταιρείας */
   const SKL_QUERY = {
-    "feta-dodoni-xyma":"Δωδώνη φέτα", "chocofull-1l":"Chocofull", "online-supermarket":"Total στραγγιστό 2% 1kg",
-    "soupline-mistral-96":"Soupline Mistral", "skip-active-100":"Skip Active Clean",
-    "dettol-linen-500":"Dettol Linen", "swiffer-ygra-panakia-katharismoy-gia-to-patoma-me-":"Swiffer υγρά λεμόνι",
-    "tahini-makedoniko-olikis-sokolata-300":"Μακεδονικό ταχίνι ολικής σοκολάτα", "alterra-myrtilo-300":"Alterra μύρτιλο"
+    "feta-dodoni-xyma":"Δωδώνη", "chocofull-1l":"Κουκάκη",
+    "tahini-makedoniko-olikis-sokolata-300":"Μακεδονικό", "alterra-myrtilo-300":"Alterra"
   };
+  /* Για νέα προϊόντα χωρίς link: η 1η λέξη του ονόματος (συνήθως η εταιρεία) */
   const sklUrl = p => SKL_LINKS[p.id] || (SKL + "/apotelesmata-anazitisis/?Query=" +
-    encodeURIComponent(SKL_QUERY[p.id] || String(p.name).replace(/\(.*?\)/g, "").trim().split(/\s+/).slice(0, 3).join(" ")));
+    encodeURIComponent(SKL_QUERY[p.id] || String(p.name).trim().split(/\s+/)[0]));
   const sklLink = p => `<a class="skl" href="${esc(sklUrl(p))}" target="_blank" rel="noopener">🔎 Δες στον Σκλαβενίτη ↗</a>`;
 
   /* ---------- ΔΕΔΟΜΕΝΑ ----------

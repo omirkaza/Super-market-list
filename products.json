@@ -374,6 +374,28 @@
     "ab": "",
     "mym": "https://www.mymarket.gr/alterra-vatomouro-kokkino-olokliro-katepsygmeno-300gr"
    }
+  },
+  {
+   "id": "giotis-kouvertoura-125",
+   "name": "Γιώτης Κουβερτούρα 125γρ",
+   "cat": "Ζαχαροπλαστική",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/giwths-koubertoura-125gr?1625581",
+    "ab": "https://www.ab.gr/el/eshop/Vasika-typopoiimena-trofima/Eidi-zacharoplastikis/Ylika-zacharoplastikis/Koyvertoyra-Plaka-125g/p/7064099",
+    "mym": "https://www.mymarket.gr/giotis-kouvertoura-choris-glouteni-se-plaka-125gr"
+   }
+  },
+  {
+   "id": "giotis-stagones-100",
+   "name": "Γιώτης Κουβερτούρα σε Σταγόνες 100γρ",
+   "cat": "Ζαχαροπλαστική",
+   "unit": "τεμ",
+   "urls": {
+    "mas": "https://www.masoutis.gr/categories/item/giwths-koubertoura-se-stagones-100gr?0520528",
+    "ab": "https://www.ab.gr/el/eshop/Vasika-typopoiimena-trofima/Eidi-zacharoplastikis/Ylika-zacharoplastikis/Koyvertoyra-Stagones-100g/p/7068728",
+    "mym": "https://www.mymarket.gr/giotis-kouvertoura-se-stagones-100gr"
+   }
   }
  ]
 }
