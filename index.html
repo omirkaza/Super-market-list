@@ -6,8 +6,10 @@
 <meta name="theme-color" content="#0a7c5a">
 <title>Οι Τιμές μου – Θεσσαλονίκη</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--text:#1d2733;--muted:#6b7785;--accent:#0a7c5a;--soft:#e3f4ee;--border:#dde3e8;--warn:#b3541e;--warnsoft:#fdf0e6}
-@media (prefers-color-scheme:dark){:root{--bg:#12171c;--card:#1c232b;--text:#e8edf2;--muted:#9aa7b4;--accent:#3ccf98;--soft:#183a2f;--border:#2c3640;--warn:#f0a068;--warnsoft:#3a2a1e}}
+:root{--bg:#f4f6f8;--card:#fff;--text:#1d2733;--muted:#6b7785;--accent:#0a7c5a;--soft:#e3f4ee;--border:#dde3e8;--warn:#b3541e;--warnsoft:#fdf0e6;
+  --c1:#eaf2fc;--b1:#3b7fcf;--c2:#e6f6ee;--b2:#0a7c5a}
+@media (prefers-color-scheme:dark){:root{--bg:#12171c;--card:#1c232b;--text:#e8edf2;--muted:#9aa7b4;--accent:#3ccf98;--soft:#183a2f;--border:#2c3640;--warn:#f0a068;--warnsoft:#3a2a1e;
+  --c1:#1e2c3d;--b1:#4f8fd6;--c2:#1b3a30;--b2:#3ccf98}}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
 header{background:var(--accent);color:#fff;padding:14px 16px}
@@ -18,13 +20,16 @@ nav button{flex:1;padding:10px;font-weight:600}
 nav button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 main{max-width:760px;margin:0 auto;padding:12px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
-h2{font-size:1.05rem;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2{font-size:1.05rem;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h2 .acts{display:flex;gap:6px}
 button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:6px 10px}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button.small{padding:4px 8px;font-size:.85rem}
 button:disabled{opacity:.5;cursor:default}
-button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input[type=search]{font:inherit;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);width:100%}
+select.mv{width:34px;padding:4px 2px;text-align:center;font-size:.95rem;appearance:none;-webkit-appearance:none;cursor:pointer}
+select{font:inherit;font-size:.85rem;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);max-width:100%}
 .muted{color:var(--muted);font-size:.85rem}
 .totals{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .tot{border:1px solid var(--border);border-radius:10px;padding:8px 10px}
@@ -32,31 +37,43 @@ input[type=search]{font:inherit;padding:10px;border:1px solid var(--border);bord
 .tot b{display:block;font-size:1.1rem}
 .hl{background:var(--soft);border-radius:10px;padding:10px;margin-top:10px}
 .hl.warn{background:var(--warnsoft)}
-.item{border-top:1px solid var(--border);padding:10px 0}
-.item:first-of-type{border-top:none}
+/* Λίστες */
+.lists{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:2px}
+.chip{white-space:nowrap;border-radius:999px;padding:7px 12px;font-weight:600;font-size:.9rem}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .cnt{font-weight:400;opacity:.8;font-size:.8rem}
+.chip.add{border-style:dashed;color:var(--accent)}
+/* Κάρτες προϊόντων με εναλλασσόμενα χρώματα */
+.items>.item,.items>.res{background:var(--c1);border-left:4px solid var(--b1);border-radius:10px;padding:10px 12px;margin:8px 0}
+.items>.item:nth-child(even),.items>.res:nth-child(even){background:var(--c2);border-left-color:var(--b2)}
 .item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .name{font-weight:600}
-.qty{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.qty span{min-width:58px;text-align:center}
+.qty{display:flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
+.qty span{min-width:46px;text-align:center;font-size:.9rem}
+.qty button{min-width:32px}
+.item-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4px}
 .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding:4px 8px;border-radius:6px;font-size:.9rem}
 .row.best{background:var(--soft);font-weight:600}
 .row .note{flex-basis:100%;font-size:.75rem;color:var(--muted);font-weight:400}
 .oos{color:var(--warn);font-size:.75rem;font-weight:400}
 .na{color:var(--muted);font-style:italic}
-.res{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);padding:10px 0;flex-wrap:wrap}
+.res{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .res .btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .cat{font-size:.75rem;color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:14px}
 a.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 12px;background:var(--accent);color:#fff}
 a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-top:8px}
-a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text)}
+a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text);background:var(--card)}
 a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:3px 8px}
 .newcard p{margin:0}
 .deal{display:inline-block;margin-left:4px;font-size:.72rem;font-weight:700;color:#fff;background:#d6336c;border-radius:6px;padding:1px 6px;vertical-align:middle}
 .row .dtag{color:#d6336c;font-weight:700}
 button.del{color:var(--warn);border-color:var(--warn)}
 .hidden-box{margin-top:12px;border-top:1px solid var(--border);padding-top:8px}
+.hidden-box .res{border-top:1px solid var(--border);padding:8px 0}
+.target{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+#toast{position:sticky;bottom:10px;margin:0 auto;max-width:320px;text-align:center;background:var(--text);color:var(--bg);border-radius:10px;padding:8px 12px;font-size:.9rem}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -72,7 +89,7 @@ button.del{color:var(--warn);border-color:var(--warn)}
   <div id="banner"></div>
 </header>
 <nav role="tablist">
-  <button type="button" role="tab" id="tabList" aria-selected="true">🛒 Η λίστα μου</button>
+  <button type="button" role="tab" id="tabList" aria-selected="true">🛒 Οι λίστες μου</button>
   <button type="button" role="tab" id="tabSearch" aria-selected="false">➕ Προσθήκη</button>
 </nav>
 <main id="root">
@@ -85,12 +102,14 @@ button.del{color:var(--warn);border-color:var(--warn)}
     </section>
     <section class="card">
       <h2>Τα προϊόντα μου</h2>
-      <p class="muted">Βάλ' τα στη στάνταρ λίστα ή στα έξτρα. Με το <b>🔗 + σούπερ μάρκετ</b> προσθέτεις links από άλλο σούπερ μάρκετ στο ίδιο προϊόν. Με το <b>🗑</b> διαγράφεις όσα δεν χρειάζεσαι.</p>
+      <p class="muted">Διάλεξε σε ποια λίστα προσθέτεις. Με το <b>🔗 + σούπερ μάρκετ</b> προσθέτεις links από άλλο σούπερ μάρκετ στο ίδιο προϊόν. Με το <b>🗑</b> διαγράφεις όσα δεν χρειάζεσαι.</p>
+      <div class="target"><label for="target" class="muted">Προσθέτω στη λίστα:</label><select id="target"></select></div>
       <label for="q" class="muted" style="display:block;margin:8px 0 4px">Φίλτρο</label>
       <input type="search" id="q" placeholder="π.χ. γάλα, skip, γιαούρτι" autocomplete="off">
       <div id="results" aria-live="polite" style="margin-top:8px"></div>
     </section>
   </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 </main>
 <script>
 (function(){
@@ -157,14 +176,27 @@ button.del{color:var(--warn);border-color:var(--warn)}
   let state = loadState();
   $("newProduct").href = NEW_PRODUCT_URL;
 
+  /* Αποθήκευση στο κινητό. Οι παλιές «Στάνταρ» και «Έξτρα» γίνονται αυτόματα δύο λίστες. */
   function loadState(){
-    try{
-      const s = JSON.parse(localStorage.getItem(KEY));
-      if(s && Array.isArray(s.list) && Array.isArray(s.extras)){ if(!Array.isArray(s.hidden)) s.hidden = []; return s; }
-    }catch(e){}
-    return {list: DEFAULT_LIST.map(id => ({id, qty:1})), extras:[], hidden:[]};
+    let s = null;
+    try{ s = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+    if(s && Array.isArray(s.lists) && s.lists.length){
+      if(!Array.isArray(s.hidden)) s.hidden = [];
+      if(!s.lists.some(l => l.id === s.active)) s.active = s.lists[0].id;
+      return s;
+    }
+    const lists = [{id:"l1", name:"Στάνταρ", items: (s && Array.isArray(s.list)) ? s.list : DEFAULT_LIST.map(id => ({id, qty:1}))}];
+    if(s && Array.isArray(s.extras) && s.extras.length) lists.push({id:"l2", name:"Έξτρα", items:s.extras});
+    return {lists, active:"l1", hidden: (s && Array.isArray(s.hidden)) ? s.hidden : []};
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  const cur = () => state.lists.find(l => l.id === state.active) || state.lists[0];
+  const newId = () => "l" + Date.now().toString(36);
+  let toastT;
+  function toast(msg){
+    const t = $("toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2500);
+  }
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const eur = v => (Math.round(v*100)/100).toFixed(2).replace(".", ",") + " €";
@@ -189,9 +221,9 @@ button.del{color:var(--warn);border-color:var(--warn)}
   const dealBadges = p => DATA.stores.filter(s => discOf(p,s.id) >= DEAL_MIN && ok(p.prices[s.id]))
     .map(s => `<span class="deal">🏷️ -${discOf(p,s.id)}% ${esc(s.name)}</span>`).join("");
 
-  /* ---------- ΥΠΟΛΟΓΙΣΜΟΙ ---------- */
+  /* ---------- ΥΠΟΛΟΓΙΣΜΟΙ (για την επιλεγμένη λίστα) ---------- */
   function allItems(){
-    return [...state.list, ...state.extras].map(it => ({...it, p: prod(it.id)})).filter(it => it.p);
+    return cur().items.map(it => ({...it, p: prod(it.id)})).filter(it => it.p);
   }
   function cheapest(p){
     let best = null;
@@ -237,7 +269,13 @@ button.del{color:var(--warn);border-color:var(--warn)}
     if(pk) return `<span>${esc(pk.label)} · ${eur(pk.price)} · <b>${eurU(pk.per_unit)}/${esc(p.per)}</b></span>`;
     return `<span>${eur(v)}${unitLbl(p)} · ${eur(v*qty)}</span>`;
   }
-  function itemHTML(it, where){
+  function moveSelect(p){
+    const others = state.lists.filter(l => l.id !== state.active);
+    if(!others.length) return "";
+    return `<select class="mv" data-id="${p.id}" aria-label="Μεταφορά του ${esc(p.name)} σε άλλη λίστα">
+      <option value="">↪</option><option value="" disabled>Μεταφορά σε…</option>${others.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join("")}</select>`;
+  }
+  function itemHTML(it){
     const p = it.p, best = cheapest(p);
     const rows = DATA.stores.map(s => ({s, v:p.prices[s.id]}))
       .sort((x,y) => (ok(x.v)?x.v:Infinity) - (ok(y.v)?y.v:Infinity))
@@ -253,25 +291,27 @@ button.del{color:var(--warn);border-color:var(--warn)}
     return `<div class="item">
       <div class="item-top">
         <div><div class="name">${esc(p.name)}${dealBadges(p)}</div>
-          <div class="muted">${best ? "Φθηνότερα: " + cheapTxt(p, best) : "Καμία τιμή"}</div>${perHint}
-          <div>${sklLink(p)}</div></div>
+          <div class="muted">${best ? "Φθηνότερα: " + cheapTxt(p, best) : "Καμία τιμή"}</div>${perHint}</div>
         <div class="qty">
-          <button type="button" class="small" data-act="dec" data-w="${where}" data-id="${p.id}" aria-label="Λιγότερο">−</button>
+          <button type="button" class="small" data-act="dec" data-id="${p.id}" aria-label="Λιγότερο">−</button>
           <span>${fmtQty(it.qty,p)}</span>
-          <button type="button" class="small" data-act="inc" data-w="${where}" data-id="${p.id}" aria-label="Περισσότερο">+</button>
-          <button type="button" class="small" data-act="rm" data-w="${where}" data-id="${p.id}" aria-label="Αφαίρεση">✕</button>
+          <button type="button" class="small" data-act="inc" data-id="${p.id}" aria-label="Περισσότερο">+</button>
+          ${moveSelect(p)}
+          <button type="button" class="small" data-act="rm" data-id="${p.id}" aria-label="Αφαίρεση από τη λίστα">✕</button>
         </div>
       </div>
+      <div class="item-bottom">${sklLink(p)}</div>
       <details><summary>Τιμές σε όλα τα σούπερ μάρκετ</summary>${rows}</details>
     </div>`;
   }
   function renderList(){
+    const L = cur();
     const A = analyse();
-    const listItems = state.list.map(it => ({...it, p:prod(it.id)})).filter(x=>x.p);
-    const extraItems = state.extras.map(it => ({...it, p:prod(it.id)})).filter(x=>x.p);
+    const chips = `<div class="lists">${state.lists.map(l => `<button type="button" class="chip ${l.id===L.id?"on":""}" data-act="pick" data-l="${l.id}" aria-pressed="${l.id===L.id}">${esc(l.name)} <span class="cnt">${l.items.length}</span></button>`).join("")}
+      <button type="button" class="chip add" data-act="newl">＋ Νέα λίστα</button></div>`;
     let summary;
     if(!A.items.length){
-      summary = `<p class="empty">Η λίστα είναι άδεια. Πήγαινε στην καρτέλα <b>➕ Προσθήκη</b>.</p>`;
+      summary = `<p class="empty">Η λίστα «${esc(L.name)}» είναι άδεια. Πήγαινε στην καρτέλα <b>➕ Προσθήκη</b>.</p>`;
     } else {
       const tots = [...A.totals].sort((x,y) => (x.miss - y.miss) || (x.t - y.t)).map(x => `
         <div class="tot ${A.bestSingle && x.s.id===A.bestSingle.s.id ? "best":""}">
@@ -282,7 +322,7 @@ button.del{color:var(--warn);border-color:var(--warn)}
         : `<div class="hl warn">Κανένα σούπερ μάρκετ δεν έχει <b>όλα</b> τα προϊόντα της λίστας.</div>`;
       let pair = "";
       if(A.bestPair){
-        const save = A.bestSingle ? A.bestSingle.t - A.bestPair.t : null;
+        const sv = A.bestSingle ? A.bestSingle.t - A.bestPair.t : null;
         const groups = [A.bestPair.a, A.bestPair.b].map(s => {
           const its = A.bestPair.plan.filter(x => x.store.id===s.id);
           return its.length ? `<div style="margin-top:6px"><b>${esc(s.name)}</b>: ${its.map(x => {
@@ -290,7 +330,7 @@ button.del{color:var(--warn);border-color:var(--warn)}
             return esc(x.it.p.name) + (pk ? ` <span class="muted">(${esc(pk.label)})</span>` : "");
           }).join(", ")}</div>` : "";
         }).join("");
-        pair = (save===null || save > 0.009) ? `<div class="hl">🔀 <b>Δύο καταστήματα:</b> ${esc(A.bestPair.a.name)} + ${esc(A.bestPair.b.name)} – <b>${eur(A.bestPair.t)}</b>${save!==null ? ` (γλιτώνεις ${eur(save)})` : ""}
+        pair = (sv===null || sv > 0.009) ? `<div class="hl">🔀 <b>Δύο καταστήματα:</b> ${esc(A.bestPair.a.name)} + ${esc(A.bestPair.b.name)} – <b>${eur(A.bestPair.t)}</b>${sv!==null ? ` (γλιτώνεις ${eur(sv)})` : ""}
           <details><summary>Τι παίρνω από πού</summary>${groups}</details></div>` : "";
       }
       const hasPer = A.items.some(it => isPer(it.p));
@@ -298,62 +338,97 @@ button.del{color:var(--warn);border-color:var(--warn)}
         (hasPer ? `<p class="muted">Για απορρυπαντικά/μαλακτικά τα σύνολα υπολογίζονται με το κόστος ανά μεζούρα, ώστε οι διαφορετικές συσκευασίες να συγκρίνονται δίκαια.</p>` : "") +
         `<p class="muted">Ο Σκλαβενίτης δεν μπαίνει στα σύνολα· δες τον με το κουμπί 🔎 σε κάθε προϊόν.</p>`;
     }
-    $("viewList").innerHTML = `
-      <section class="card"><h2>Συνολικό καλάθι (στάνταρ + έξτρα)</h2>${summary}</section>
-      <section class="card"><h2>📋 Στάνταρ λίστα <span class="muted">${listItems.length} προϊόντα</span></h2>
-        ${listItems.length ? listItems.map(it=>itemHTML(it,"list")).join("") : `<p class="empty">Πρόσθεσε προϊόντα από την καρτέλα ➕ Προσθήκη.</p>`}
-      </section>
-      <section class="card"><h2>➕ Έξτρα για αυτή τη φορά ${extraItems.length ? `<button type="button" class="small" data-act="clearx">Καθαρισμός</button>`:""}</h2>
-        ${extraItems.length ? extraItems.map(it=>itemHTML(it,"extras")).join("") : `<p class="empty">Ό,τι χρειάζεσαι μόνο αυτή την εβδομάδα. Πρόσθεσέ το από την καρτέλα ➕ Προσθήκη.</p>`}
+    const items = A.items;
+    $("viewList").innerHTML = chips + `
+      <section class="card"><h2>Καλάθι: ${esc(L.name)}</h2>${summary}</section>
+      <section class="card"><h2><span>📋 ${esc(L.name)} <span class="muted">${items.length} προϊόντα</span></span>
+          <span class="acts"><button type="button" class="small" data-act="ren" aria-label="Μετονομασία λίστας">✏️</button>
+          ${items.length ? `<button type="button" class="small" data-act="clr">Άδειασμα</button>` : ""}
+          <button type="button" class="small del" data-act="dell" aria-label="Διαγραφή λίστας">🗑</button></span></h2>
+        ${items.length ? `<div class="items">${items.map(itemHTML).join("")}</div>` : `<p class="empty">Πρόσθεσε προϊόντα από την καρτέλα ➕ Προσθήκη.</p>`}
       </section>`;
   }
   function renderResults(){
+    const L = cur();
+    $("target").innerHTML = state.lists.map(l => `<option value="${l.id}" ${l.id===L.id?"selected":""}>${esc(l.name)}</option>`).join("");
     const q = norm($("q").value.trim());
-    const inList = new Set(state.list.map(x=>x.id)), inX = new Set(state.extras.map(x=>x.id));
+    const inL = new Set(L.items.map(x => x.id));
     const hid = new Set(state.hidden);
     const res = DATA.products.filter(p => !hid.has(p.id) && (!q || norm(p.name+" "+p.cat).includes(q)));
     const hiddenP = DATA.products.filter(p => hid.has(p.id));
     const hiddenHTML = hiddenP.length ? `<details class="hidden-box"><summary>🗑 Κρυμμένα προϊόντα (${hiddenP.length})</summary>` +
       hiddenP.map(p => `<div class="res"><span>${esc(p.name)}</span><button type="button" class="small" data-act="unhide" data-id="${p.id}">↩ Επαναφορά</button></div>`).join("") +
       `</details>` : "";
-    $("results").innerHTML = res.length ? `<div class="muted">${res.length} προϊόντα</div>` + res.map(p => {
-      const b = cheapest(p), added = inList.has(p.id) || inX.has(p.id), n = storesWith(p);
+    $("results").innerHTML = res.length ? `<div class="muted">${res.length} προϊόντα</div><div class="items">` + res.map(p => {
+      const b = cheapest(p), n = storesWith(p);
+      const where = state.lists.filter(l => l.id !== L.id && l.items.some(x => x.id === p.id)).map(l => l.name);
       const link = (!isPer(p) && !isSample && n < DATA.stores.length)
         ? `<a class="link" href="${esc(addStoreUrl(p))}" target="_blank" rel="noopener">🔗 + σούπερ μάρκετ</a>` : "";
-      return `<div class="res"><div><div class="name">${esc(p.name)}${dealBadges(p)}</div><div class="cat">${esc(p.cat)} · ${n}/${DATA.stores.length} σούπερ μάρκετ${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div>${sklLink(p)}</div>
-        <div class="btns">${link}${added ? `<span class="muted">✓ ${inList.has(p.id) ? "στη στάνταρ" : "στα έξτρα"}</span>` :
-        `<button type="button" class="small primary" data-act="addL" data-id="${p.id}">+ Στάνταρ</button>
-         <button type="button" class="small" data-act="addX" data-id="${p.id}">+ Έξτρα</button>`}
+      return `<div class="res"><div><div class="name">${esc(p.name)}${dealBadges(p)}</div><div class="cat">${esc(p.cat)} · ${n}/${DATA.stores.length} σούπερ μάρκετ${b ? ` · φθηνότερα: ${cheapTxt(p, b)}` : " · οι τιμές έρχονται σε λίγα λεπτά"}</div>
+        ${where.length ? `<div class="cat">Υπάρχει και στη: ${where.map(esc).join(", ")}</div>` : ""}${sklLink(p)}</div>
+        <div class="btns">${link}${inL.has(p.id) ? `<span class="muted">✓ στη «${esc(L.name)}»</span>` :
+        `<button type="button" class="small primary" data-act="add" data-id="${p.id}">+ Στη «${esc(L.name)}»</button>`}
         <button type="button" class="small del" data-act="hide" data-id="${p.id}" aria-label="Διαγραφή ${esc(p.name)}" title="Διαγραφή">🗑</button></div></div>`;
-    }).join("") + hiddenHTML : `<p class="empty">Δεν έχεις ακόμα προϊόν με «${esc($("q").value)}».<br>Πρόσθεσέ το με το κουμπί <b>➕ Νέο προϊόν από e-shop</b> παραπάνω.</p>` + hiddenHTML;
+    }).join("") + `</div>` + hiddenHTML : `<p class="empty">Δεν έχεις ακόμα προϊόν με «${esc($("q").value)}».<br>Πρόσθεσέ το με το κουμπί <b>➕ Νέο προϊόν από e-shop</b> παραπάνω.</p>` + hiddenHTML;
   }
   function render(){ renderList(); if(!$("viewSearch").hidden) renderResults(); }
 
   /* ---------- ΕΝΕΡΓΕΙΕΣ ---------- */
   $("root").addEventListener("click", e => {
     const b = e.target.closest("button[data-act]"); if(!b) return;
-    const act = b.dataset.act, id = b.dataset.id, arr = b.dataset.w ? state[b.dataset.w] : null;
+    const act = b.dataset.act, id = b.dataset.id, L = cur();
     const p = id ? prod(id) : null;
-    if(act==="addL" || act==="addX"){
-      const target = act==="addL" ? state.list : state.extras;
-      if(!state.list.some(x=>x.id===id) && !state.extras.some(x=>x.id===id))
-        target.push({id, qty: p && p.unit==="kg" ? 0.5 : 1});
+    if(act==="pick") state.active = b.dataset.l;
+    if(act==="newl"){
+      const n = (prompt("Όνομα νέας λίστας (π.χ. Λαϊκή, Καθαριστικά, Μηνιαία):", "") || "").trim().slice(0, 30);
+      if(!n) return;
+      const l = {id:newId(), name:n, items:[]}; state.lists.push(l); state.active = l.id;
+      toast("Δημιουργήθηκε η λίστα «" + n + "»");
     }
-    if(arr && p){
-      const it = arr.find(x=>x.id===id); const st = stepOf(p);
+    if(act==="ren"){
+      const n = (prompt("Νέο όνομα λίστας:", L.name) || "").trim().slice(0, 30);
+      if(!n) return; L.name = n;
+    }
+    if(act==="clr"){
+      if(!confirm("Να αδειάσει η λίστα «" + L.name + "»;\n\nΤα προϊόντα παραμένουν στην καρτέλα Προσθήκη.")) return;
+      L.items = [];
+    }
+    if(act==="dell"){
+      if(state.lists.length < 2){ alert("Χρειάζεται τουλάχιστον μία λίστα. Μπορείς να την αδειάσεις ή να τη μετονομάσεις."); return; }
+      if(!confirm("Να διαγραφεί η λίστα «" + L.name + "»;\n\nΤα προϊόντα παραμένουν στην καρτέλα Προσθήκη.")) return;
+      state.lists = state.lists.filter(l => l !== L); state.active = state.lists[0].id;
+    }
+    if(act==="add" && p && !L.items.some(x => x.id===id)){
+      L.items.push({id, qty: p.unit==="kg" ? 0.5 : 1});
+      toast("Μπήκε στη λίστα «" + L.name + "»");
+    }
+    if(p && (act==="inc" || act==="dec" || act==="rm")){
+      const it = L.items.find(x => x.id===id); const st = stepOf(p);
       if(it && act==="inc") it.qty = Math.min(99, Math.round((it.qty+st)*10)/10);
       if(it && act==="dec") it.qty = Math.max(st, Math.round((it.qty-st)*10)/10);
-      if(act==="rm") arr.splice(arr.findIndex(x=>x.id===id),1);
+      if(act==="rm") L.items = L.items.filter(x => x.id !== id);
     }
-    if(act==="clearx") state.extras = [];
     if(act==="hide" && p){
-      if(!confirm("Να διαγραφεί το «" + p.name + "»;\n\nΘα φύγει από τη λίστα και την Προσθήκη. Μπορείς να το επαναφέρεις από τα «Κρυμμένα προϊόντα» στο κάτω μέρος.")) return;
-      state.list = state.list.filter(x => x.id !== id);
-      state.extras = state.extras.filter(x => x.id !== id);
+      if(!confirm("Να διαγραφεί το «" + p.name + "»;\n\nΘα φύγει από όλες τις λίστες και την Προσθήκη. Μπορείς να το επαναφέρεις από τα «Κρυμμένα προϊόντα» στο κάτω μέρος.")) return;
+      state.lists.forEach(l => { l.items = l.items.filter(x => x.id !== id); });
       if(!state.hidden.includes(id)) state.hidden.push(id);
     }
     if(act==="unhide") state.hidden = state.hidden.filter(x => x !== id);
     save(); render();
+  });
+  $("root").addEventListener("change", e => {
+    const s = e.target;
+    if(s.matches("select.mv") && s.value){
+      const L = cur(), T = state.lists.find(l => l.id === s.value), it = L.items.find(x => x.id === s.dataset.id);
+      if(T && it){
+        L.items = L.items.filter(x => x !== it);
+        const ex = T.items.find(x => x.id === it.id);
+        if(ex) ex.qty = Math.min(99, Math.round((ex.qty + it.qty)*10)/10); else T.items.push(it);
+        toast("Μεταφέρθηκε στη λίστα «" + T.name + "»");
+      }
+      save(); render();
+    }
+    if(s.id === "target"){ state.active = s.value; save(); render(); }
   });
   $("q").addEventListener("input", renderResults);
   function show(tab){
