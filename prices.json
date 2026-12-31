@@ -1,5 +1,5 @@
 {
- "updated": "30/12/2026 19:17",
+ "updated": "31/12/2026 14:02",
  "stores": [
   {
    "id": "mas",
@@ -52,13 +52,11 @@
    "unit": "τεμ",
    "prices": {
     "mas": 1.82,
-    "ab": 4.9,
+    "ab": 1.89,
     "mym": 1.82
    },
    "notes": {},
-   "stock": {
-    "ab": false
-   },
+   "stock": {},
    "disc": {}
   },
   {
@@ -100,7 +98,9 @@
     "mym": 3.78
    },
    "notes": {},
-   "stock": {},
+   "stock": {
+    "mym": false
+   },
    "disc": {}
   },
   {
@@ -152,13 +152,11 @@
    "unit": "τεμ",
    "prices": {
     "mas": 5.93,
-    "ab": 3.94,
+    "ab": 5.76,
     "mym": 5.99
    },
    "notes": {},
-   "stock": {
-    "ab": false
-   },
+   "stock": {},
    "disc": {},
    "per": "μεζ",
    "ref": 96,
@@ -172,8 +170,8 @@
     "ab": {
      "label": "96μεζ. 1,92lt",
      "size": 96,
-     "price": 3.94,
-     "per_unit": 0.041
+     "price": 5.76,
+     "per_unit": 0.06
     },
     "mym": {
      "label": "96μεζ. 1,92lt",
@@ -363,15 +361,13 @@
    "cat": "Φρούτα & Λαχανικά",
    "unit": "kg",
    "prices": {
-    "mas": 1.35,
+    "mas": 1.59,
     "ab": null,
     "mym": 1.69
    },
    "notes": {},
    "stock": {},
-   "disc": {
-    "mas": 15
-   }
+   "disc": {}
   },
   {
    "id": "alterra-myrtilo-300",
@@ -395,17 +391,13 @@
    "cat": "Φρούτα & Λαχανικά",
    "unit": "τεμ",
    "prices": {
-    "mas": 1.79,
-    "ab": 1.96,
+    "mas": 2.1,
+    "ab": 2.69,
     "mym": 2.59
    },
    "notes": {},
-   "stock": {
-    "ab": false
-   },
-   "disc": {
-    "mas": 15
-   }
+   "stock": {},
+   "disc": {}
   },
   {
    "id": "zagori-anthrakoucho-rodakino-4x330",
