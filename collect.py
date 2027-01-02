@@ -287,6 +287,8 @@ def main():
                 "unit": p["unit"], "prices": prices, "notes": notes, "stock": stock, "disc": disc}
         if per and ref:
             item.update({"per": per, "ref": ref, "packs": packs})
+        if p.get("skl"):
+            item["skl"] = p["skl"]   # link Σκλαβενίτη για το 🔎 της εφαρμογής (χωρίς τιμή)
         out.append(item)
 
     now = datetime.datetime.now(ZoneInfo("Europe/Athens")).strftime("%d/%m/%Y %H:%M")

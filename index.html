@@ -99,7 +99,7 @@ button.del{color:var(--warn);border-color:var(--warn)}
   <div id="viewSearch" hidden>
     <section class="card newcard">
       <h2>Νέο προϊόν</h2>
-      <p class="muted">Βρες το προϊόν στο e-shop του σούπερ μάρκετ, αντέγραψε το link και πρόσθεσέ το εδώ. Εμφανίζεται παρακάτω σε 2–5 λεπτά. Μετά πάτα το <b>✏️</b> δίπλα στο 🔎 για να βάλεις το link του Σκλαβενίτη.</p>
+      <p class="muted">Βρες το προϊόν στο e-shop του σούπερ μάρκετ, αντέγραψε το link και πρόσθεσέ το εδώ. Εμφανίζεται παρακάτω σε 2–5 λεπτά. Το link του Σκλαβενίτη μπαίνει στο δικό του πλαίσιο στη φόρμα (ή αργότερα με το <b>✏️</b> δίπλα στο 🔎).</p>
       <a class="btn big" id="newProduct" target="_blank" rel="noopener">➕ Νέο προϊόν από e-shop</a>
     </section>
     <section class="card">
@@ -122,7 +122,7 @@ button.del{color:var(--warn);border-color:var(--warn)}
 
   /* ---------- ΣΚΛΑΒΕΝΙΤΗΣ ----------
      Ο Σκλαβενίτης δεν επιτρέπει αυτόματη συλλογή τιμών, οπότε το κουμπί ανοίγει τη σελίδα του προϊόντος.
-     Σειρά: link που έβαλες εσύ με το ✏️ → link από εδώ → αναζήτηση με την εταιρεία. */
+     Σειρά: link που έβαλες με το ✏️ → link από τη φόρμα → link από εδώ → αναζήτηση με την εταιρεία. */
   const SKL = "https://www.sklavenitis.gr";
   const SKL_LINKS = {
     "feta-dodoni-400": SKL + "/katigories/turokomika-futika-anapliromata/feta-leyka-tyria/feta/feta-dodoni-pop-400gr-1624764/",

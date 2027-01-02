@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 ALLOWED = {"mas": "masoutis.gr", "ab": "ab.gr", "mym": "mymarket.gr"}
 STORE_NAMES = {"mas": "Μασούτης", "ab": "ΑΒ", "mym": "My market"}
 LABELS = {"mas": "Link Μασούτη", "ab": "Link ΑΒ Βασιλόπουλου", "mym": "Link My market"}
+SKL_LABEL = "Link Σκλαβενίτη (προαιρετικό)"   # μόνο για το 🔎 της εφαρμογής, όχι για τιμές
 _SRC = "αβγδεζηθικλμνξοπρστυφχψωάέήίόύώϊϋΐΰς"
 _DST = ["a","v","g","d","e","z","i","th","i","k","l","m","n","x","o","p","r","s","t","y","f","ch","ps","o",
         "a","e","i","i","o","y","o","i","y","i","y","s"]
@@ -32,6 +33,17 @@ def clean_url(u, store):
     if p.scheme != "https" or not (host == ALLOWED[store] or host.endswith("." + ALLOWED[store])):
         raise ValueError(f"Το link «{u}» δεν είναι από το {ALLOWED[store]}.")
     return u
+
+def clean_skl(v):
+    """Κρατά μόνο το link του Σκλαβενίτη (ακόμα κι αν επικολλήθηκε μαζί με άλλο κείμενο)."""
+    v = (v or "").strip()
+    if not v:
+        return ""
+    m = re.search(r"https?://(?:www\.)?sklavenitis\.gr/[^\s<>\"']*", v, re.I)
+    if not m:
+        raise ValueError(f"Το link «{v}» δεν είναι από το sklavenitis.gr.")
+    return re.sub(r"^http:", "https:", m.group(0), flags=re.I).rstrip("=")
+
 
 def name_from_html(raw):
     """Όνομα προϊόντος: πρώτα από την επικεφαλίδα (<h1>), μετά από og:title / <title>.
@@ -104,19 +116,19 @@ def main():
         cfg = json.load(f)
     try:
         urls = {s: clean_url(section(body, LABELS[s]), s) for s in ALLOWED}
+        skl = clean_skl(section(body, SKL_LABEL))
     except ValueError as e:
         return reply(f"❌ {e}\n\nΔοκίμασε ξανά με το σωστό link.")
-    if not any(urls.values()):
-        return reply("❌ Δεν έβαλες κανένα link. Χρειάζεται τουλάχιστον ένα.")
-
     existing_id = section(body, "Υπάρχον προϊόν").strip()
+    if not any(urls.values()) and not (existing_id and skl):
+        return reply("❌ Δεν έβαλες κανένα link. Χρειάζεται τουλάχιστον ένα από Μασούτη, ΑΒ ή My market.")
 
     # ---------- Νέα σούπερ μάρκετ σε υπάρχον προϊόν ----------
     if existing_id:
         p = next((x for x in cfg["products"] if x["id"] == existing_id), None)
         if not p:
             return reply(f"❌ Δεν βρέθηκε το προϊόν «{existing_id}». Πάτα ξανά «🔗 + σούπερ μάρκετ» από την εφαρμογή.")
-        if p.get("options"):
+        if p.get("options") and any(urls.values()):
             return reply(f"ℹ️ Το **{p['name']}** συγκρίνεται ανά μεζούρα με πολλές συσκευασίες. "
                          "Αυτά τα links τα προσθέτουμε χειροκίνητα, στείλ' τα στη συνομιλία μας.")
         for other in cfg["products"]:
@@ -125,13 +137,17 @@ def main():
             clash = [u for u in urls.values() if u and u in known_urls(other)]
             if clash:
                 return reply(f"❌ Το link υπάρχει ήδη σε άλλο προϊόν: **{other['name']}**.")
-        p.setdefault("urls", {s: "" for s in ALLOWED})
+        if not p.get("options"):
+            p.setdefault("urls", {s: "" for s in ALLOWED})
         added, replaced = [], []
         for s, u in urls.items():
             if not u or p["urls"].get(s) == u:
                 continue
             (replaced if p["urls"].get(s) else added).append(STORE_NAMES[s])
             p["urls"][s] = u
+        if skl and p.get("skl") != skl:
+            (replaced if p.get("skl") else added).append("Σκλαβενίτης (link)")
+            p["skl"] = skl
         if not added and not replaced:
             return reply(f"ℹ️ Το **{p['name']}** έχει ήδη αυτά τα links. Δεν άλλαξε τίποτα.")
         save(cfg)
@@ -161,9 +177,12 @@ def main():
     cat = section(body, "Κατηγορία") or "Άλλο"
     pid = slug(name, {p["id"] for p in cfg["products"]})
 
-    cfg["products"].append({"id": pid, "name": name, "cat": cat, "unit": unit, "urls": urls})
+    item = {"id": pid, "name": name, "cat": cat, "unit": unit, "urls": urls}
+    if skl:
+        item["skl"] = skl
+    cfg["products"].append(item)
     save(cfg)
-    stores = [STORE_NAMES[s] for s in ALLOWED if urls[s]]
+    stores = [STORE_NAMES[s] for s in ALLOWED if urls[s]] + (["Σκλαβενίτης (link για το 🔎)"] if skl else [])
     reply(f"✅ Προστέθηκε: **{name}** ({cat}{', χύμα/κιλό' if unit == 'kg' else ''})\n\n"
           f"Σούπερ μάρκετ: {', '.join(stores)}\n\n"
           "Οι τιμές ενημερώθηκαν. Άνοιξε την εφαρμογή → **➕ Προσθήκη → Τα προϊόντα μου** για να το βάλεις στη λίστα σου.",
