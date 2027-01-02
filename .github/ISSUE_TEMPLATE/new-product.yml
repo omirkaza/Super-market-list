@@ -1,12 +1,12 @@
 name: "➕ Νέο προϊόν"
-description: "Πρόσθεσε προϊόν (ή νέο σούπερ μάρκετ σε υπάρχον προϊόν) με τα links από τα e-shop"
+description: "Πρόσθεσε προϊόν στην εφαρμογή με τα links από τα e-shop"
 title: "[Νέο προϊόν]"
 body:
   - type: markdown
     attributes:
       value: |
-        Επικόλλησε **όσα links έχεις** (αρκεί και ένα). Το όνομα το βρίσκει μόνο του από τη σελίδα.
-        Σε 2–5 λεπτά το προϊόν θα εμφανιστεί στο **➕ Προσθήκη → Τα προϊόντα μου**.
+        Επικόλλησε **όσα links έχεις** (αρκεί και ένα από Μασούτη, ΑΒ ή My market). Το όνομα το βρίσκει μόνο του από τη σελίδα.
+        Σε 2–5 λεπτά το προϊόν θα εμφανιστεί στην **Αναζήτηση** της εφαρμογής.
   - type: input
     id: mas
     attributes:
@@ -23,10 +23,11 @@ body:
       label: "Link My market"
       placeholder: "https://www.mymarket.gr/..."
   - type: input
-    id: existing
+    id: skl
     attributes:
-      label: "Υπάρχον προϊόν"
-      description: "Συμπληρώνεται αυτόματα όταν πατάς «🔗 + σούπερ μάρκετ» στην εφαρμογή. Για νέο προϊόν άφησέ το κενό."
+      label: "Link Σκλαβενίτη (προαιρετικό)"
+      description: "Δεν μπαίνει στα σύνολα. Το 🔎 της εφαρμογής θα ανοίγει αυτή τη σελίδα."
+      placeholder: "https://www.sklavenitis.gr/..."
   - type: input
     id: name
     attributes:
@@ -55,4 +56,8 @@ body:
       label: "Τύπος"
       options:
         - label: "Χύμα προϊόν (τιμή ανά κιλό)"
-
+  - type: input
+    id: existing
+    attributes:
+      label: "Υπάρχον προϊόν"
+      description: "Συμπληρώνεται μόνο του όταν πατάς «🔗 + σούπερ μάρκετ» στην εφαρμογή. Για νέο προϊόν άφησέ το κενό."
