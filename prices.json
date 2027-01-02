@@ -1,5 +1,5 @@
 {
- "updated": "01/01/2027 14:17",
+ "updated": "02/01/2027 13:12",
  "stores": [
   {
    "id": "mas",
@@ -124,12 +124,14 @@
    "unit": "τεμ",
    "prices": {
     "mas": 2.16,
-    "ab": 2.01,
+    "ab": 1.71,
     "mym": 1.79
    },
    "notes": {},
    "stock": {},
-   "disc": {}
+   "disc": {
+    "ab": 15
+   }
   },
   {
    "id": "kypriakes-karamolegos-400",
