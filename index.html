@@ -64,7 +64,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:4p
 a.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 12px;background:var(--accent);color:#fff}
 a.btn.big{display:block;text-align:center;padding:14px;font-size:1.05rem;margin-top:8px}
 a.link{font-size:.85rem;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text);background:var(--card)}
-a.skl{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:3px 8px}
+.sklrow{display:inline-flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
+a.skl{display:inline-block;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:3px 8px}
+a.skl.search{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+button.skled{padding:2px 7px;font-size:.8rem}
 .newcard p{margin:0}
 .deal{display:inline-block;margin-left:4px;font-size:.72rem;font-weight:700;color:#fff;background:#d6336c;border-radius:6px;padding:1px 6px;vertical-align:middle}
 .row .dtag{color:#d6336c;font-weight:700}
@@ -96,12 +99,12 @@ button.del{color:var(--warn);border-color:var(--warn)}
   <div id="viewSearch" hidden>
     <section class="card newcard">
       <h2>Νέο προϊόν</h2>
-      <p class="muted">Βρες το προϊόν στο e-shop του σούπερ μάρκετ, αντέγραψε το link και πρόσθεσέ το εδώ. Εμφανίζεται παρακάτω σε 2–5 λεπτά.</p>
+      <p class="muted">Βρες το προϊόν στο e-shop του σούπερ μάρκετ, αντέγραψε το link και πρόσθεσέ το εδώ. Εμφανίζεται παρακάτω σε 2–5 λεπτά. Μετά πάτα το <b>✏️</b> δίπλα στο 🔎 για να βάλεις το link του Σκλαβενίτη.</p>
       <a class="btn big" id="newProduct" target="_blank" rel="noopener">➕ Νέο προϊόν από e-shop</a>
     </section>
     <section class="card">
       <h2>Τα προϊόντα μου</h2>
-      <p class="muted">Διάλεξε σε ποια λίστα προσθέτεις. Με το <b>🔗 + σούπερ μάρκετ</b> προσθέτεις links από άλλο σούπερ μάρκετ στο ίδιο προϊόν. Με το <b>🗑</b> διαγράφεις όσα δεν χρειάζεσαι.</p>
+      <p class="muted">Διάλεξε σε ποια λίστα προσθέτεις. Με το <b>🔗 + σούπερ μάρκετ</b> προσθέτεις links από άλλο σούπερ μάρκετ στο ίδιο προϊόν. Με το <b>✏️</b> βάζεις ή αλλάζεις το link του Σκλαβενίτη. Με το <b>🗑</b> διαγράφεις όσα δεν χρειάζεσαι.</p>
       <div class="target"><label for="target" class="muted">Προσθέτω στη λίστα:</label><select id="target"></select></div>
       <label for="q" class="muted" style="display:block;margin:8px 0 4px">Φίλτρο</label>
       <input type="search" id="q" placeholder="π.χ. γάλα, skip, γιαούρτι" autocomplete="off">
@@ -118,8 +121,8 @@ button.del{color:var(--warn);border-color:var(--warn)}
     "&title=" + encodeURIComponent("[Νέο προϊόν] + σούπερ μάρκετ: " + p.name);
 
   /* ---------- ΣΚΛΑΒΕΝΙΤΗΣ ----------
-     Ο Σκλαβενίτης δεν επιτρέπει αυτόματη συλλογή τιμών, οπότε το κουμπί ανοίγει
-     τη σελίδα του προϊόντος (ή αναζήτηση με τα προϊόντα της εταιρείας) για να δεις την τιμή εσύ. */
+     Ο Σκλαβενίτης δεν επιτρέπει αυτόματη συλλογή τιμών, οπότε το κουμπί ανοίγει τη σελίδα του προϊόντος.
+     Σειρά: link που έβαλες εσύ με το ✏️ → link από εδώ → αναζήτηση με την εταιρεία. */
   const SKL = "https://www.sklavenitis.gr";
   const SKL_LINKS = {
     "feta-dodoni-400": SKL + "/katigories/turokomika-futika-anapliromata/feta-leyka-tyria/feta/feta-dodoni-pop-400gr-1624764/",
@@ -151,10 +154,15 @@ button.del{color:var(--warn);border-color:var(--warn)}
     "feta-dodoni-xyma":"Δωδώνη", "chocofull-1l":"Κουκάκη",
     "tahini-makedoniko-olikis-sokolata-300":"Μακεδονικό", "alterra-myrtilo-300":"Alterra"
   };
+  const sklDirect = p => (state.skl && state.skl[p.id]) || p.skl || SKL_LINKS[p.id] || "";
   /* Για νέα προϊόντα χωρίς link: η 1η λέξη του ονόματος (συνήθως η εταιρεία) */
-  const sklUrl = p => SKL_LINKS[p.id] || (SKL + "/apotelesmata-anazitisis/?Query=" +
+  const sklUrl = p => sklDirect(p) || (SKL + "/apotelesmata-anazitisis/?Query=" +
     encodeURIComponent(SKL_QUERY[p.id] || String(p.name).trim().split(/\s+/)[0]));
-  const sklLink = p => `<a class="skl" href="${esc(sklUrl(p))}" target="_blank" rel="noopener">🔎 Δες στον Σκλαβενίτη ↗</a>`;
+  const sklLink = p => {
+    const direct = !!sklDirect(p);
+    return `<span class="sklrow"><a class="skl ${direct ? "" : "search"}" href="${esc(sklUrl(p))}" target="_blank" rel="noopener">${direct ? "🔎 Δες στον Σκλαβενίτη ↗" : "🔎 Αναζήτηση στον Σκλαβενίτη ↗"}</a>` +
+      `<button type="button" class="small skled" data-act="setskl" data-id="${p.id}" aria-label="Link Σκλαβενίτη για ${esc(p.name)}" title="Βάλε ή άλλαξε το link του Σκλαβενίτη">✏️</button></span>`;
+  };
 
   /* ---------- ΔΕΔΟΜΕΝΑ ----------
      Οι πραγματικές τιμές έρχονται από το prices.json (το γράφει το collect.py μέσω GitHub Actions).
@@ -187,12 +195,13 @@ button.del{color:var(--warn);border-color:var(--warn)}
     try{ s = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
     if(s && Array.isArray(s.lists) && s.lists.length){
       if(!Array.isArray(s.hidden)) s.hidden = [];
+      if(!s.skl || typeof s.skl !== "object") s.skl = {};
       if(!s.lists.some(l => l.id === s.active)) s.active = s.lists[0].id;
       return s;
     }
     const lists = [{id:"l1", name:"Στάνταρ", items: (s && Array.isArray(s.list)) ? s.list : DEFAULT_LIST.map(id => ({id, qty:1}))}];
     if(s && Array.isArray(s.extras) && s.extras.length) lists.push({id:"l2", name:"Έξτρα", items:s.extras});
-    return {lists, active:"l1", hidden: (s && Array.isArray(s.hidden)) ? s.hidden : []};
+    return {lists, active:"l1", hidden: (s && Array.isArray(s.hidden)) ? s.hidden : [], skl:{}};
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
   const cur = () => state.lists.find(l => l.id === state.active) || state.lists[0];
@@ -412,6 +421,19 @@ button.del{color:var(--warn);border-color:var(--warn)}
       if(it && act==="inc") it.qty = Math.min(99, Math.round((it.qty+st)*10)/10);
       if(it && act==="dec") it.qty = Math.max(st, Math.round((it.qty-st)*10)/10);
       if(act==="rm") L.items = L.items.filter(x => x.id !== id);
+    }
+    if(act==="setskl" && p){
+      const v = prompt("Link Σκλαβενίτη για «" + p.name + "»\n\nΕπικόλλησε το link της σελίδας του προϊόντος από το sklavenitis.gr.\nΆφησέ το κενό για να γυρίσει στο αρχικό.", state.skl[id] || "");
+      if(v === null) return;
+      const t = v.trim();
+      if(!t){
+        if(state.skl[id]){ delete state.skl[id]; toast("Ο Σκλαβενίτης γύρισε στο αρχικό"); }
+      } else {
+        const m = t.match(/https?:\/\/(?:www\.)?sklavenitis\.gr\/[^\s"'<>]*/i);
+        if(!m){ alert("Το link πρέπει να είναι από το sklavenitis.gr"); return; }
+        state.skl[id] = m[0].replace(/^http:/i, "https:");
+        toast("Αποθηκεύτηκε το link του Σκλαβενίτη");
+      }
     }
     if(act==="hide" && p){
       if(!confirm("Να διαγραφεί το «" + p.name + "»;\n\nΘα φύγει από όλες τις λίστες και την Προσθήκη. Μπορείς να το επαναφέρεις από τα «Κρυμμένα προϊόντα» στο κάτω μέρος.")) return;
